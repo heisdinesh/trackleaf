@@ -1,0 +1,168 @@
+const te = {
+	"lang.label": "భాష",
+	"dev.label": "డెవ్ మోడ్",
+	"dev.onTitle": "పూర్తి వివరాలు చూపిస్తున్నాం",
+	"dev.offTitle": "సరళ వీక్షణ చూపిస్తున్నాం",
+	"page.title": "మీ పంటను ఎప్పుడు అమ్మాలో ప్లాన్ చేయండి",
+	"page.lede":
+		"రాబోయే 7 మరియు 30 రోజుల మండీ ధరల అంచనా, సులభమైన సలహాగా: ఆగండి, ఇప్పుడే అమ్మండి, లేదా దగ్గరి మండీలో అమ్మండి.",
+	"footer.copyright": "© 2026 TrackLeaf · ధరలు: Agmarknet (data.gov.in)",
+	"footer.tagline": "పండించే వారి కోసం తయారు చేయబడింది",
+
+	"form.aria": "పంట మరియు మండీ",
+	"form.crop": "పంట",
+	"form.cropPlaceholder": "పంటను ఎంచుకోండి",
+	"form.mandi": "మండీ",
+	"form.mandiLoading": "మండీలు లోడ్ అవుతున్నాయి…",
+	"form.mandiNeedsCrop": "ముందుగా పంటను ఎంచుకోండి",
+	"form.date": "అమ్మే తేదీ",
+	"form.dateHint":
+		"ధరల సమాచారం {start} – {end} వరకు ఉంది. సలహా సరైనదో కాదో చూడటానికి గత తేదీని ఎంచుకోండి.",
+	"form.qty": "పరిమాణం (క్వింటాళ్లు)",
+	"form.submit": "అమ్మకపు సలహా పొందండి",
+	"form.submitting": "అంచనా వేస్తున్నాం…",
+
+	"error.noMandis": "{crop} కోసం మండీలు అందుబాటులో లేవు",
+	"error.network": "అంచనా సేవను చేరుకోలేకపోతున్నాం. అది పోర్ట్ 8010లో నడుస్తోందా?",
+	"error.generic": "ఏదో తప్పు జరిగింది",
+
+	"crop.tomato": "టమాటా",
+	"crop.onion": "ఉల్లిపాయ",
+	"crop.potato": "బంగాళాదుంప",
+	"crop.banana": "అరటి",
+	"crop.mango": "మామిడి",
+
+	"action.HOLD": "7 రోజులు ఆగండి",
+	"action.SELL_NOW": "ఇప్పుడే అమ్మండి",
+	"action.SELL_NEARBY": "దగ్గరి మండీలో అమ్మండి",
+
+	"unit.perQ": "{value}/క్విం.",
+
+	"simple.aria": "సలహా",
+	"simple.loadingTitle": "మీ సలహా సిద్ధమవుతోంది…",
+	"simple.loadingText": "ఈరోజు ధరలను, గత సలహాలు ఎలా పనిచేశాయో పరిశీలిస్తున్నాం.",
+	"simple.headline.SELL_NOW": "ఈరోజే అమ్మండి",
+	"simple.headline.HOLD": "7 రోజులు ఆగి, తర్వాత అమ్మండి",
+	"simple.headline.SELL_NEARBY": "దగ్గరి మండీలో అమ్మండి",
+	"simple.confidence.low": "అంత ఖచ్చితం కాదు",
+	"simple.confidence.medium": "చాలావరకు ఖచ్చితం",
+	"simple.confidence.high": "చాలా ఖచ్చితం",
+	"simple.hold.reason":
+		"{crop} ధర పెరగవచ్చు. పాడైపోయే నష్టం తర్వాత కూడా, ఆగడం వల్ల ఈరోజు అమ్మడం కంటే సుమారు {gain} ఎక్కువ రావచ్చు.",
+	"simple.hold.caution": "ధరలు తగ్గవచ్చు కూడా. ఇది అంచనా మాత్రమే, హామీ కాదు.",
+	"simple.nearby.reason":
+		"{nearby} మండీలో ఈరోజు ధర {price}. రవాణా తర్వాత {market} కంటే సుమారు {gain} ఎక్కువ రావచ్చు.",
+	"simple.nearby.caution":
+		"{nearby}లో తరచుగా ధర ఎక్కువగా చెబుతారు. సరుకు తీసుకెళ్లే ముందు అక్కడి వ్యాపారికి ఫోన్ చేసి ధరను నిర్ధారించుకోండి.",
+	"simple.sellNow.reason":
+		"ఆగడం లాభం కాదు: పాడైపోయే నష్టం తర్వాత, 7 రోజుల్లో మీ పంట విలువ ఈరోజు క్వింటాల్‌కు {price} కంటే తక్కువ ఉండే అవకాశం ఉంది.",
+	"simple.expect": "మీకు సుమారుగా రావచ్చు",
+	"simple.forQty": "మీ {qty} క్వింటాళ్లకు",
+	"simple.priceToday": "ఈరోజు ధర",
+	"simple.perQuintalAt": "క్వింటాల్‌కు, {market}లో",
+	"simple.next7": "రాబోయే 7 రోజులు",
+	"simple.likelyRange": "అవకాశం {lo} – {hi} క్వింటాల్‌కు",
+	"simple.trend.unsure": "🤷 చెప్పడం కష్టం",
+	"simple.trend.up": "📈 పెరిగే అవకాశం",
+	"simple.trend.down": "📉 తగ్గే అవకాశం",
+	"simple.outcome.right":
+		"👍 వెనక్కి చూస్తే, ఇదే ఉత్తమ నిర్ణయం. (ఒక వారం తర్వాత {market}లో ధర: {price})",
+	"simple.outcome.wrong":
+		"👎 వెనక్కి చూస్తే, ఇది ఉత్తమ నిర్ణయం కాదు. మొత్తం సుమారు {total} నష్టం వచ్చింది.",
+	"simple.aiSource": "ఈ సలహాను AI (Gemini) అంచనా సమాచారం నుండి రాసింది.",
+
+	"advice.priceToday": "ఈరోజు ధర",
+	"advice.perQuintal": "క్వింటాల్‌కు",
+	"advice.expected7": "7 రోజుల్లో అంచనా",
+	"advice.likely": "అవకాశం {lo}–{hi}",
+	"advice.holdWorth": "ఆగితే విలువ",
+	"advice.afterSpoilage": "{pct}% పాడైన తర్వాత",
+	"advice.whatHappened": "నిజంగా ఏమి జరిగింది:",
+	"advice.actualPrice": "{date}న ధర {price}.",
+	"advice.wasBest": "ఈ సలహానే ఉత్తమ నిర్ణయం.",
+	"advice.wasWrong":
+		"వెనక్కి చూస్తే ఉత్తమ నిర్ణయం: {action}. ఈ సలహా వల్ల సుమారు {perQ} నష్టం ({qty} క్విం.కు {total}).",
+	"ai.loading": "Gemini సలహా: లోడ్ అవుతోంది…",
+	"ai.unavailable": "Gemini సలహా అందుబాటులో లేదు: {error}",
+	"ai.says": "Gemini సలహా: {action}",
+	"ai.agrees": "నియమంతో ఏకీభవిస్తుంది",
+	"ai.disagrees": "నియమంతో ఏకీభవించదు",
+	"ai.confidence": "నమ్మకం: {level}",
+
+	"result.forecastAria": "ధర అంచనా",
+	"result.priceAt": "{market}లో {crop} ధర",
+	"result.priceSub": "మోడల్ టోకు ధర, క్వింటాల్‌కు ₹",
+	"result.nearbyAria": "దగ్గరి మండీలు",
+	"result.nearbyTitle": "ఈరోజు దగ్గరి మండీలు",
+	"result.nearbySub": "{market} ఉన్న అదే జిల్లా",
+	"result.trustAria": "గత రికార్డు",
+	"result.trustTitle": "ఈ అంచనాను నమ్మవచ్చా?",
+	"result.trustSub": "మోడల్ ఎప్పుడూ చూడని సమాచారంపై రెండు సరళ నియమాలతో పోలిక",
+
+	"table.horizon": "వ్యవధి",
+	"table.days": "{n} రోజులు",
+	"table.ourForecast": "మా అంచనా",
+	"table.ourModel": "మా మోడల్",
+	"table.naive": "రేపు = ఈరోజు",
+	"table.lastYear": "గత ఏడాది ఇదే వారం",
+	"table.actual": "వాస్తవం",
+	"table.notKnown": "ఇంకా తెలియదు",
+	"table.verdict": "ఫలితం",
+	"table.nForecasts": "{n} అంచనాలు",
+
+	"nearby.none": "ఈ తేదీన {market} జిల్లాలోని ఇతర మండీలేవీ ధరను నివేదించలేదు.",
+	"nearby.mandi": "మండీ",
+	"nearby.reported": "ఈరోజు నివేదించిన ధర",
+	"nearby.usualGap": "{market}తో సాధారణ తేడా",
+	"nearby.realistic": "మీకు వాస్తవికంగా",
+	"nearby.net": "రవాణా తర్వాత నికరం",
+	"nearby.note":
+		"చిన్న మండీలు వేర్వేరు గ్రేడ్‌లు లేదా తక్కువ రాకల వల్ల తరచుగా ప్రతిరోజూ ఎక్కువ ధరలు నివేదిస్తాయి. ఈరోజు తేడాలో సాధారణ తేడా కంటే ఎక్కువ ఉన్న భాగాన్ని మాత్రమే లెక్కిస్తాం, మండీ చెప్పిన ధర కంటే ఎప్పుడూ ఎక్కువ కాదు. రవాణా ఖర్చు {cost} గా భావించాం.",
+
+	"chart.legendObserved": "అమ్మే తేదీ వరకు ధర",
+	"chart.legendForecast": "అంచనా · నీడ = సంభావ్య పరిధి (p10–p90)",
+	"chart.legendActual": "నిజంగా ఏమి జరిగింది",
+	"chart.aria": "{date} వరకు మోడల్ ధరల చరిత్ర మరియు అంచనాలు",
+	"chart.sellingDate": "అమ్మే తేదీ",
+	"chart.pointLabel": "{h} రో: {price}",
+	"chart.actualPrice": "వాస్తవ ధర",
+	"chart.modalPrice": "మోడల్ ధర",
+	"chart.forecastTip": "{h} రోజుల అంచనా ({lo}–{hi})",
+	"chart.noPrice": "ఈ రోజు ధర నివేదించబడలేదు",
+	"chart.showTable": "పట్టికగా చూపించు",
+	"chart.date": "తేదీ",
+	"chart.modalPriceCol": "మోడల్ ధర",
+	"chart.type": "రకం",
+	"chart.typeActual": "వాస్తవం (అమ్మే తేదీ తర్వాత)",
+	"chart.typeObserved": "నమోదైనది",
+	"chart.typeForecast": "{h} రోజుల అంచనా",
+
+	"track.loading":
+		"{market} గత అంచనాలను పరిశీలిస్తున్నాం… (మొదటిసారి ~20 సెకన్లు పట్టవచ్చు)",
+	"track.notEnough": "తగినంత సమాచారం లేదు",
+	"track.beatsBoth": "✓ రెండింటి కంటే మెరుగు",
+	"track.losesNaive": "! రేపు = ఈరోజు కంటే వెనుకబడింది",
+	"track.losesLastYear": "! గత ఏడాది ఇదే వారం కంటే వెనుకబడింది",
+	"track.losesBoth": "✕ రెండింటి కంటే వెనుకబడింది",
+	"track.intro":
+		"ఇటీవలి నెలలపై వేరుగా ఉంచిన పరీక్ష ({period}). లోపం WAPE: వాస్తవ ధరలో భాగంగా సగటు తప్పు. తక్కువైతే మంచిది.",
+	"track.pastHeading": "గతంలో సలహా ఎలా పనిచేసింది",
+	"track.fact.whole":
+		"{days} వ్యాపార రోజుల్లో, సలహా {pct} సార్లు ఉత్తమ నిర్ణయం, పూర్తి అవగాహనతో తీసుకునే నిర్ణయంతో పోలిస్తే సగటున {loss} నష్టం (ఎప్పుడూ ఇక్కడే అమ్మితే: {sellLoss}).",
+	"track.fact.forecast":
+		"అంచనా ఒక్కటే (ఆగడం లేదా ఇప్పుడే అమ్మడం) {pct} సార్లు సరైనది, సగటున {loss} నష్టం; ఎప్పుడూ ఆగకపోతే {neverLoss}.",
+	"track.fact.spikes":
+		"తీవ్రమైన ధరల పెరుగుదలలు (ఒక వారంలో >30%): వాటిలో {count}లో మోడల్ 30% కంటే తక్కువ రోజుల్లోనే సరిగ్గా చెప్పింది, కాబట్టి పెరుగుదలకు ముందే అది “అమ్మండి” అని చెప్పే ధోరణి ఉంది.",
+	"track.fact.spikeCount": "{total}లో {missed}",
+	"track.fact.worst":
+		"అత్యంత చెడ్డ నిర్ణయం: {date}, ఉత్తమ నిర్ణయంతో పోలిస్తే {loss} నష్టం.",
+	"track.allSpikes": "అన్ని {n} ధరల హెచ్చుతగ్గులు",
+	"track.window": "వ్యవధి",
+	"track.move": "మార్పు",
+	"track.adviceBest": "సలహా ఉత్తమం",
+	"track.avgLoss": "సగటు నష్టం",
+	"track.worst": "అత్యంత చెడ్డ",
+	"track.upTo": "{arrow} {pct}% వరకు",
+};
+
+export default te;
