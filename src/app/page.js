@@ -11,7 +11,6 @@ import TrackRecord from "@/components/forecast/TrackRecord";
 import { addDays, cropName } from "@/components/forecast/format";
 import {
 	getLocation,
-	locationAlreadyAllowed,
 	placeFor,
 	resolveLocation,
 	savedLocation,
@@ -134,6 +133,8 @@ export default function Home() {
 	const [ai, setAi] = useState(null);
 	// Result of "use my location": { status: "locating" | "ok" | "denied" | "unavailable", near }
 	const [place, setPlace] = useState(null);
+	const [loc, setLoc] = useState(null); // { lat, lon, found }: kept on this device only
+	const manualDistrict = useRef(false); // the farmer chose a district: location must not override
 	// Callbacks below are stable, so they read the current translator through a ref.
 	const tRef = useRef(t);
 	const aiSeq = useRef(0);
@@ -254,79 +255,93 @@ export default function Home() {
 		loadExplanation(focusQuery, aiLanguage);
 	}, [devMode, focusQuery, aiLanguage, loadExplanation]);
 
-	// Load form options, then run the crop/district/date from the URL (or the defaults).
+	// Load form options. Nothing is chosen for the farmer except their location (and harvest =
+	// today); demo links with ?crop=... still open straight on an answer.
 	useEffect(() => {
 		const params = new URLSearchParams(window.location.search);
 		getMeta()
 			.then(async (m) => {
 				setMeta(m);
-				const commodity = params.get("crop") || m.default.commodity;
 				const asOf = params.get("date") || m.data_end;
 				const qty = Number(params.get("qty")) || 10;
 				const harvest = params.get("harvested") || "";
 				harvestedRef.current = harvest;
 				setHarvested(harvest);
-				const list = await getDistricts(commodity);
-				const st = params.get("state");
-				const byMarket = (mk, s) =>
-					list.find(
-						(d) => d.markets.includes(mk) && (!s || d.state === s)
-					);
-				const fromUrl =
-					list.find(
-						(d) =>
-							d.district === params.get("district") &&
-							(!st || d.state === st)
-					) ||
-					// old links used ?market=
-					byMarket(params.get("market"), st);
-				// Otherwise the district nearest to the last known location (kept on this device).
-				const saved = savedLocation();
-				const near = !fromUrl && saved && placeFor(list, saved);
-				if (near) setPlace({ status: "ok", near });
-				const hit =
-					fromUrl ||
-					usable(near) ||
-					byMarket(m.default.market, m.default.state) ||
-					list[0];
-				setCrop(commodity);
 				setDate(asOf);
 				setQuantity(qty);
-				setDistricts(list);
-				if (!hit)
-					return setStatus({
-						error: tRef.current("error.noMandis", {
-							crop: cropName(tRef.current, commodity),
-						}),
-					});
-				setDistrict(districtKey(hit));
-				run({ commodity, key: districtKey(hit), asOf, qty });
-				// If location is already allowed, refresh it silently (the farmer may have moved).
-				if (!fromUrl && (await locationAlreadyAllowed())) {
-					const pos = await getLocation().catch(() => null);
-					const fresh =
-						pos && placeFor(list, await resolveLocation(pos));
-					if (fresh) {
-						setPlace({ status: "ok", near: fresh });
-						if (
-							usable(fresh) &&
-							districtKey(usable(fresh)) !== districtKey(hit)
-						) {
-							setDistrict(districtKey(usable(fresh)));
-							run({
-								commodity,
-								key: districtKey(usable(fresh)),
-								asOf,
-								qty,
+				const commodity = params.get("crop");
+				const fixedDistrict =
+					params.get("district") || params.get("market");
+				if (commodity) {
+					const list = await getDistricts(commodity);
+					const st = params.get("state");
+					const hit =
+						list.find(
+							(d) =>
+								d.district === params.get("district") &&
+								(!st || d.state === st)
+						) ||
+						// old links used ?market=
+						list.find(
+							(d) =>
+								d.markets.includes(params.get("market")) &&
+								(!st || d.state === st)
+						);
+					setCrop(commodity);
+					setDistricts(list);
+					if (hit) {
+						manualDistrict.current = true;
+						setDistrict(districtKey(hit));
+						run({ commodity, key: districtKey(hit), asOf, qty });
+					} else setStatus({});
+				} else setStatus({});
+
+				// Location is the one automatic input: last known position at once, then a fresh one.
+				if (fixedDistrict) return;
+				const saved = savedLocation();
+				if (saved) setLoc(saved);
+				else setPlace({ status: "locating" });
+				getLocation()
+					.then(resolveLocation)
+					.then(setLoc)
+					.catch((reason) => {
+						if (!saved)
+							setPlace({
+								status:
+									reason === "denied"
+										? "denied"
+										: "unavailable",
 							});
-						}
-					}
-				}
+					});
 			})
 			.catch((err) =>
 				setStatus({ error: errorMessage(err, tRef.current) })
 			);
 	}, [run]);
+
+	// Fill the district from the farmer's location (unless they picked one themselves).
+	useEffect(() => {
+		if (!loc || manualDistrict.current) return;
+		if (!districts.length) {
+			// No crop yet: just say where they are.
+			setPlace(
+				loc.found
+					? {
+							status: "ok",
+							near: {
+								own: true,
+								km: 0,
+								district: { district: loc.found.district },
+							},
+						}
+					: null
+			);
+			return;
+		}
+		const near = placeFor(districts, loc);
+		setPlace(near ? { status: "ok", near } : { status: "unavailable" });
+		if (usable(near)) setDistrict(districtKey(usable(near)));
+	}, [loc, districts]);
 
 	async function changeCrop(next) {
 		setCrop(next);
@@ -334,14 +349,11 @@ export default function Home() {
 		setDistricts([]);
 		try {
 			const list = await getDistricts(next);
-			setDistricts(list);
-			// Keep the farmer's place: nearest district that has mandis for this crop.
-			const saved = place?.status === "ok" && savedLocation();
-			const near = saved && placeFor(list, saved);
-			if (near) setPlace({ status: "ok", near });
+			// Keep a district the farmer picked if it has this crop; otherwise location decides.
 			const same = list.find((d) => districtKey(d) === district);
-			const pick = usable(near) || same || list[0];
-			if (pick) setDistrict(districtKey(pick));
+			if (manualDistrict.current || !loc)
+				setDistrict(same ? districtKey(same) : "");
+			setDistricts(list);
 		} catch (err) {
 			setStatus({ error: errorMessage(err, t) });
 		}
@@ -350,17 +362,14 @@ export default function Home() {
 	async function locateFarmer() {
 		setPlace({ status: "locating" });
 		try {
-			const pos = await getLocation();
-			const near = placeFor(districts, await resolveLocation(pos));
-			if (!near) return setPlace({ status: "unavailable" });
-			setPlace({ status: "ok", near });
-			if (!usable(near)) return; // nothing close enough: keep the current choice
-			const key = districtKey(usable(near));
-			setDistrict(key);
-			if (crop && date && quantity > 0)
+			const fresh = await resolveLocation(await getLocation());
+			manualDistrict.current = false;
+			setLoc(fresh);
+			const near = districts.length && placeFor(districts, fresh);
+			if (usable(near) && crop && date && quantity > 0)
 				run({
 					commodity: crop,
-					key,
+					key: districtKey(usable(near)),
 					asOf: date,
 					qty: Number(quantity),
 				});
@@ -513,6 +522,7 @@ export default function Home() {
 										id="district"
 										value={district}
 										onChange={(e) => {
+											manualDistrict.current = true;
 											setDistrict(e.target.value);
 											setPlace(null);
 										}}

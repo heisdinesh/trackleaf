@@ -51,15 +51,6 @@ export function getLocation() {
 	});
 }
 
-// True if the browser will give the location without asking again.
-export async function locationAlreadyAllowed() {
-	try {
-		const p = await navigator.permissions?.query({ name: "geolocation" });
-		return p?.state === "granted";
-	} catch {
-		return false;
-	}
-}
 
 // ---------------- district from GPS via OpenStreetMap ----------------
 // Sends the position rounded to ~1 km to OpenStreetMap Nominatim (public, no key; results
