@@ -56,3 +56,30 @@ def test_harvest_after_advice_date_is_rejected():
     r = client.get("/district_plan", params={"commodity": "tomato", "state": "Karnataka", "district": "Kolar",
                                              "as_of": "2024-10-01", "harvested": "2024-10-05"})
     assert r.status_code == 422
+
+
+def test_shelf_life_mode(monkeypatch):
+    """Shelf-life mode with constant fake weather (no network): hot storage blocks holding, a cold room
+    allows it, and the standard plan is untouched."""
+    import pandas as pd
+    from app import shelf
+
+    def fake(temp, hum):
+        def _w(lat, lon, start, end):
+            ts = pd.date_range(pd.Timestamp(start), pd.Timestamp(end) + pd.Timedelta(hours=23), freq="1h")
+            return pd.DataFrame({"ts": ts, "temp": temp, "hum": hum})
+        return _w
+
+    base = {"commodity": "tomato", "state": "Karnataka", "district": "Kolar", "as_of": "2024-10-01",
+            "quantity_quintals": 10}
+    standard = client.get("/district_plan", params=base).json()
+    assert "shelf_life" not in standard
+
+    monkeypatch.setattr(shelf, "_weather", fake(34.0, 60.0))
+    hot = client.get("/district_plan", params={**base, "shelf_life": True}).json()
+    assert hot["shelf_life"]["remaining_days"] < 7 and hot["hold_possible"] is False
+    assert hot["shelf_life"]["loss_per_day"] > hot["shelf_life"]["base_loss_per_day"]
+
+    cold = client.get("/district_plan", params={**base, "shelf_life": True, "storage": "cold_room"}).json()
+    assert cold["shelf_life"]["remaining_days"] > 7 and cold["hold_possible"] is True
+    assert client.get("/district_plan", params={**base, "shelf_life": True, "storage": "fridge"}).status_code == 422

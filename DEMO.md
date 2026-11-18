@@ -23,6 +23,8 @@ cd ~/trackleaf/dev/forecast && .venv/bin/python -m scripts.warm_demo
   3. http://localhost:3001/?lang=en&crop=tomato&state=Karnataka&district=Kolar&date=2024-10-01&harvested=2024-09-26&qty=10
   4. http://localhost:3001/?lang=en&crop=onion&state=Karnataka&district=Bangalore&date=2024-08-20&qty=10
   5. http://localhost:3001/?lang=en&crop=tomato&state=Karnataka&district=Kolar&date=2024-11-29&qty=10
+  6. http://localhost:3001/shelf-life?lang=en&crop=tomato&state=Karnataka&district=Kolar&date=2024-10-01&qty=10
+     (shelf life in the decision; switch Storage to Cold room → holding becomes possible)
 - Backup: screenshots of each tab in case the network fails.
 
 ## The story (5 minutes)
@@ -59,6 +61,12 @@ ranges; click a mandi for its chart and track record.
 
 **5. Honesty (30 s, tab 5).** 29 Nov 2024, "sell today", prices jumped, cost ≈ ₹15,300. The app had said
 the chance of being wrong was about 4 in 10. We show our misses.
+
+**5b. Shelf life (optional, 1 min, tab 6).** Same page, but the decision knows how long the produce lasts:
+weather since harvest + the next 16 days at the district (Open-Meteo), and the storage type. Shed in Kolar:
+"about 6.2 more days, too short to hold 7 days"; switch Storage to **Cold room** → about 22 days, holding
+allowed and spoilage drops from 2.7 % to 0.8 % per day. Separate model, explained in `shelflife/README.md`
+(physics + ML on synthetic data; with the ESP32 gas sensor the error drops from 3.5 to 2.0 days).
 
 **6. What's next (30 s).** Per-mandi **arrivals** from CEDA (API connected this morning; state-wide totals
 did not help, tested honestly); 10+ years of history for seasonality; live data every 3 hours; ESP32

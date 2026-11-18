@@ -271,7 +271,8 @@ HOLD_AT = "hub"  # which mandis may be recommended for holding; chosen by script
 
 def district_plan(m: CropStateModel, district: str, as_of: pd.Timestamp, c: Costs,
                   quantity_quintals: float = 10.0, h: int = 7, hold_at: str = None,
-                  horizons: tuple = None, harvested: Optional[pd.Timestamp] = None) -> dict:
+                  horizons: tuple = None, harvested: Optional[pd.Timestamp] = None,
+                  hold_allowed: Optional[bool] = None) -> dict:
     """Compare selling today at every modelled mandi of the district with holding h days and selling
     at any of them; recommend the best. Transport to any mandi in the district is assumed equal, so
     it does not change the choice. Today's prices at mandis other than the district's busiest mandi
@@ -281,6 +282,8 @@ def district_plan(m: CropStateModel, district: str, as_of: pd.Timestamp, c: Cost
     age = None if harvested is None else max(int((as_of - harvested).days), 0)
     shelf = SHELF_LIFE_DAYS.get(m.commodity)
     can_hold = age is None or shelf is None or age + h <= shelf
+    if hold_allowed is not None:  # e.g. from the shelf-life model instead of the fixed table
+        can_hold = hold_allowed
     horizons = horizons or model_horizons()
     markets = district_markets(m.commodity, m.state, district)
     if not markets:

@@ -6,6 +6,7 @@ Docs: http://localhost:8010/docs
 from __future__ import annotations
 
 import dataclasses
+import requests
 import os
 import threading
 from datetime import date
@@ -15,7 +16,7 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
-from . import advice, data, explain, model, report, sensors
+from . import advice, data, explain, model, report, sensors, shelf
 
 DEFAULT = {"commodity": "tomato", "state": "Karnataka", "market": "Kolar"}
 
@@ -131,6 +132,8 @@ def districts(commodity: str = DEFAULT["commodity"]):
 def district_plan(commodity: str = DEFAULT["commodity"], state: str = DEFAULT["state"],
                   district: str = "Kolar", as_of: Optional[date] = None, quantity_quintals: float = 10.0,
                   harvested: Optional[date] = Query(None, description="Harvest date; old produce may not keep 7 more days"),
+                  shelf_life: bool = Query(False, description="Use the shelf-life model (weather since harvest + ahead)"),
+                  storage: str = Query("shed", description="shed | open | cold_room (with shelf_life)"),
                   loss_per_day: Optional[float] = Query(None, description="Spoilage fraction per day held"),
                   storage_per_day: Optional[float] = Query(None, description="Rs/quintal/day")):
     """Where and when to sell: every modelled mandi of the district, today vs in 7 days."""
@@ -143,8 +146,26 @@ def district_plan(commodity: str = DEFAULT["commodity"], state: str = DEFAULT["s
         day = _as_of(m, as_of)
         if harvested is not None and pd.Timestamp(harvested) > day:
             raise HTTPException(422, "harvested date is after the advice date")
-        return advice.district_plan(m, district, day, costs, quantity_quintals,
-                                    harvested=None if harvested is None else pd.Timestamp(harvested))
+        harvest_ts = None if harvested is None else pd.Timestamp(harvested)
+        if not shelf_life:
+            return advice.district_plan(m, district, day, costs, quantity_quintals, harvested=harvest_ts)
+        # Shelf-life mode: holding allowed only if the produce safely lasts 7 more days, and spoilage
+        # while holding follows the expected storage conditions instead of a fixed rate.
+        if storage not in shelf.STORAGE_TYPES:
+            raise HTTPException(422, f"storage must be one of {shelf.STORAGE_TYPES}")
+        centre = data.district_centroids().get((state, district))
+        if centre is None:
+            raise HTTPException(422, f"No location known for {district}, {state}")
+        try:
+            est = shelf.estimate(commodity, *centre, harvest_ts if harvest_ts is not None else day, day,
+                                 storage, costs.loss_per_day)
+        except (requests.RequestException, KeyError) as e:
+            raise HTTPException(503, f"Shelf-life weather unavailable: {e}")
+        costs = dataclasses.replace(costs, loss_per_day=est["loss_per_day"])
+        plan = advice.district_plan(m, district, day, costs, quantity_quintals, harvested=harvest_ts,
+                                    hold_allowed=bool(est["can_hold_7_days"]))
+        plan["shelf_life"] = est
+        return plan
     except KeyError as e:
         raise HTTPException(404, str(e).strip("'\""))
 

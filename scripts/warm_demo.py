@@ -18,6 +18,12 @@ PLANS = [
     {"commodity": "tomato", "state": "Karnataka", "district": "Kolar", "as_of": "2024-11-29"},
     {"commodity": "onion", "state": "Karnataka", "district": "Bangalore", "as_of": "2024-08-20"},
     {"commodity": "tomato", "state": "Karnataka", "district": "Kolar"},
+    # /shelf-life page (fetches and caches Open-Meteo archive weather for the district)
+    {"commodity": "tomato", "state": "Karnataka", "district": "Kolar", "as_of": "2024-10-01", "shelf_life": "true"},
+    {"commodity": "tomato", "state": "Karnataka", "district": "Kolar", "as_of": "2024-10-01", "shelf_life": "true",
+     "storage": "cold_room"},
+    {"commodity": "tomato", "state": "Karnataka", "district": "Kolar", "as_of": "2024-10-01", "shelf_life": "true",
+     "storage": "open"},
 ]
 DETAILS = [("tomato", "Karnataka", m) for m in ("Kolar", "Chickkaballapura", "Srinivasapur")] + \
           [("onion", "Karnataka", "Bangalore")]
