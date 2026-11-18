@@ -138,32 +138,41 @@ export default function DistrictAdvice({ plan, focus, onFocus }) {
 	const head = HEAD[plan.action];
 	const sell = plan.best_sell_today;
 	const hold = plan.best_hold;
-	const reason = !plan.hold_possible
-		? t("district.reason.cannotHold", {
-				market: plan.market,
-				district: plan.district,
-				price: formatRs(plan.value_per_q),
-				age: plan.days_since_harvest,
-				crop: cropName(t, plan.commodity),
-				shelf: plan.shelf_life_days,
-			})
-		: plan.action === "HOLD"
-			? t("district.reason.HOLD", {
+	const shelf = plan.shelf_life;
+	const reason =
+		!plan.hold_possible && shelf
+			? t("district.reason.shelfShort", {
+					days: shelf.remaining_days.toFixed(1),
 					market: plan.market,
-					value: formatRs(plan.value_per_q),
-					sellPrice: sell ? formatRs(sell.price) : "—",
-					sellMarket: sell ? sell.market : "—",
+					district: plan.district,
+					price: formatRs(plan.value_per_q),
 				})
-			: t(
-					hold
-						? "district.reason.SELL_NOW"
-						: "district.reason.SELL_NOW_noForecast",
-					{
+			: !plan.hold_possible
+				? t("district.reason.cannotHold", {
 						market: plan.market,
 						district: plan.district,
 						price: formatRs(plan.value_per_q),
-					}
-				);
+						age: plan.days_since_harvest,
+						crop: cropName(t, plan.commodity),
+						shelf: plan.shelf_life_days,
+					})
+				: plan.action === "HOLD"
+					? t("district.reason.HOLD", {
+							market: plan.market,
+							value: formatRs(plan.value_per_q),
+							sellPrice: sell ? formatRs(sell.price) : "—",
+							sellMarket: sell ? sell.market : "—",
+						})
+					: t(
+							hold
+								? "district.reason.SELL_NOW"
+								: "district.reason.SELL_NOW_noForecast",
+							{
+								market: plan.market,
+								district: plan.district,
+								price: formatRs(plan.value_per_q),
+							}
+						);
 	const o = plan.outcome;
 
 	return (
@@ -188,6 +197,34 @@ export default function DistrictAdvice({ plan, focus, onFocus }) {
 					{t("simple.forQty", { qty: plan.quantity_quintals })}
 				</span>
 			</div>
+
+			{shelf && (
+				<div className="simple-shelf">
+					<strong>
+						<span aria-hidden="true">🧺</span> {t("shelf.title")}
+					</strong>
+					<p>
+						{t("shelf.days", {
+							days: shelf.remaining_days.toFixed(1),
+							lo: shelf.remaining_low.toFixed(1),
+							hi: shelf.remaining_high.toFixed(1),
+							quality: Math.round(shelf.quality_left * 100),
+						})}
+					</p>
+					<p className="small">
+						{t("shelf.conditions", {
+							pastT: shelf.past.temp_mean,
+							pastRH: Math.round(shelf.past.hum_mean),
+							nextT: shelf.ahead.temp_mean_7d,
+							nextRH: Math.round(shelf.ahead.hum_mean_7d),
+							storage: t(`storage.${shelf.storage}`),
+						})}{" "}
+						{t("shelf.spoilage", {
+							pct: (shelf.loss_per_day * 100).toFixed(1),
+						})}
+					</p>
+				</div>
+			)}
 
 			{plan.confirm_rate_by_phone && (
 				<p className="simple-caution">

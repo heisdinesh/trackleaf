@@ -240,6 +240,22 @@ const kn = {
 	"chart.viewAria": "ಈ ರೂಪದಲ್ಲಿ ತೋರಿಸಿ",
 	"chart.viewChart": "ಗ್ರಾಫ್",
 	"chart.viewTable": "ಕೋಷ್ಟಕ",
+
+	// Shelf-life page
+	"form.storage": "ಸಂಗ್ರಹಣೆ",
+	"storage.shed": "ಶೆಡ್ / ಮುಚ್ಚಿದ ಜಾಗ",
+	"storage.open": "ತೆರೆದ ಅಂಗಳ",
+	"storage.cold_room": "ಶೀತಲ ಕೊಠಡಿ (12 °C)",
+	"shelf.badge": "ನಿರ್ಧಾರದಲ್ಲಿ ಶೆಲ್ಫ್ ಲೈಫ್ ಸೇರಿಸಲಾಗಿದೆ",
+	"shelf.backLink": "ಸಾಮಾನ್ಯ ನೋಟ",
+	"shelf.title": "ಶೆಲ್ಫ್ ಲೈಫ್",
+	"shelf.days":
+		"ಸುಮಾರು {days} ದಿನ ಇನ್ನೂ (ವ್ಯಾಪ್ತಿ {lo}–{hi}). ಉಳಿದ ಗುಣಮಟ್ಟ: {quality}%.",
+	"shelf.conditions":
+		"ಕೊಯ್ಲಿನಿಂದ: {pastT} °C, {pastRH}% ತೇವಾಂಶ. ಮುಂದಿನ 7 ದಿನ: {nextT} °C, {nextRH}% ({storage}).",
+	"shelf.spoilage": "ಇಟ್ಟರೆ ಹಾಳಾಗುವಿಕೆ: ದಿನಕ್ಕೆ {pct}%.",
+	"district.reason.shelfShort":
+		"ಶೆಲ್ಫ್ ಲೈಫ್ ಇನ್ನೂ ಸುಮಾರು {days} ದಿನ, 7 ದಿನ ಇಡಲು ಸಾಲದು. ಇಂದು {district} ನಲ್ಲಿ ಉತ್ತಮ ಬೆಲೆ: {market}, ಕ್ವಿಂಟಾಲ್‌ಗೆ {price}.",
 };
 
 export default kn;

@@ -1128,3 +1128,38 @@ h1 {
 .chart-table tr.is-actual td {
 	color: #6b4a0c;
 }
+
+/* Shelf-life page */
+.mode-badge {
+	display: inline-block;
+	margin-top: 10px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: #eef6ec;
+	color: var(--green-dark);
+	font-size: 13px;
+	font-weight: 600;
+}
+.mode-badge a {
+	color: var(--green-dark);
+}
+.simple-shelf {
+	margin: 0 0 14px;
+	padding: 10px 14px;
+	border: 1px solid #cfe3cb;
+	border-radius: 10px;
+	background: #f4faf2;
+	color: #2b3a2f;
+	font-size: 15px;
+	line-height: 1.5;
+}
+.simple-shelf strong {
+	display: block;
+	margin-bottom: 2px;
+	font-size: 13px;
+}
+.simple-shelf .small {
+	margin-top: 4px;
+	color: #4a574c;
+	font-size: 12px;
+}

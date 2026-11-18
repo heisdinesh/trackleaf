@@ -240,6 +240,22 @@ const hi = {
 	"chart.viewAria": "इस रूप में दिखाएँ",
 	"chart.viewChart": "ग्राफ़",
 	"chart.viewTable": "तालिका",
+
+	// Shelf-life page
+	"form.storage": "भंडारण",
+	"storage.shed": "शेड / ढका हुआ",
+	"storage.open": "खुला आँगन",
+	"storage.cold_room": "कोल्ड रूम (12 °C)",
+	"shelf.badge": "फ़ैसले में शेल्फ़ लाइफ़ शामिल",
+	"shelf.backLink": "सामान्य दृश्य",
+	"shelf.title": "शेल्फ़ लाइफ़",
+	"shelf.days":
+		"लगभग {days} दिन और (दायरा {lo}–{hi})। बची गुणवत्ता: {quality}%।",
+	"shelf.conditions":
+		"कटाई के बाद से: {pastT} °C, {pastRH}% नमी। अगले 7 दिन: {nextT} °C, {nextRH}% ({storage})।",
+	"shelf.spoilage": "रखने पर खराबी: {pct}% प्रति दिन।",
+	"district.reason.shelfShort":
+		"शेल्फ़ लाइफ़ लगभग {days} दिन और है, 7 दिन रखने के लिए कम है। आज {district} में सबसे अच्छा भाव: {market}, {price} प्रति क्विंटल।",
 };
 
 export default hi;

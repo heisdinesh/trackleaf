@@ -69,6 +69,8 @@ export const getDistrictPlan = ({
 	asOf,
 	quantity,
 	harvested,
+	shelfLife,
+	storage,
 }) =>
 	get("/district_plan", {
 		commodity,
@@ -77,4 +79,5 @@ export const getDistrictPlan = ({
 		as_of: asOf,
 		quantity_quintals: quantity,
 		harvested,
+		...(shelfLife ? { shelf_life: true, storage } : {}),
 	});

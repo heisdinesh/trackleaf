@@ -262,6 +262,22 @@ const en = {
 	"chart.viewAria": "Show as",
 	"chart.viewChart": "Chart",
 	"chart.viewTable": "Table",
+
+	// Shelf-life page
+	"form.storage": "Storage",
+	"storage.shed": "Shed / covered",
+	"storage.open": "Open yard",
+	"storage.cold_room": "Cold room (12 °C)",
+	"shelf.badge": "Shelf life included in the decision",
+	"shelf.backLink": "Standard view",
+	"shelf.title": "Shelf life",
+	"shelf.days":
+		"About {days} more days (range {lo}–{hi}). Quality left: {quality}%.",
+	"shelf.conditions":
+		"Since harvest: {pastT} °C, {pastRH}% humidity. Next 7 days: {nextT} °C, {nextRH}% ({storage}).",
+	"shelf.spoilage": "Spoilage while holding: {pct}% per day.",
+	"district.reason.shelfShort":
+		"Shelf life is about {days} more days, too short to hold for 7 days. Best price in {district} today: {market}, {price} per quintal.",
 };
 
 export default en;

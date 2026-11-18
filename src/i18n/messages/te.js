@@ -239,6 +239,22 @@ const te = {
 	"chart.viewAria": "ఈ రూపంలో చూపించు",
 	"chart.viewChart": "గ్రాఫ్",
 	"chart.viewTable": "పట్టిక",
+
+	// Shelf-life page
+	"form.storage": "నిల్వ",
+	"storage.shed": "షెడ్ / కప్పిన చోటు",
+	"storage.open": "బహిరంగ ప్రాంగణం",
+	"storage.cold_room": "కోల్డ్ రూమ్ (12 °C)",
+	"shelf.badge": "నిర్ణయంలో షెల్ఫ్ లైఫ్ చేర్చబడింది",
+	"shelf.backLink": "సాధారణ వీక్షణ",
+	"shelf.title": "షెల్ఫ్ లైఫ్",
+	"shelf.days":
+		"సుమారు {days} రోజులు ఇంకా (పరిధి {lo}–{hi}). మిగిలిన నాణ్యత: {quality}%.",
+	"shelf.conditions":
+		"కోత నుండి: {pastT} °C, {pastRH}% తేమ. రాబోయే 7 రోజులు: {nextT} °C, {nextRH}% ({storage}).",
+	"shelf.spoilage": "నిల్వలో పాడవడం: రోజుకు {pct}%.",
+	"district.reason.shelfShort":
+		"షెల్ఫ్ లైఫ్ ఇంకా సుమారు {days} రోజులు, 7 రోజులు ఉంచడానికి సరిపోదు. ఈరోజు {district}లో ఉత్తమ ధర: {market}, క్వింటాల్‌కు {price}.",
 };
 
 export default te;

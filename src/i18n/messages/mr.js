@@ -241,6 +241,22 @@ const mr = {
 	"chart.viewAria": "या स्वरूपात दाखवा",
 	"chart.viewChart": "आलेख",
 	"chart.viewTable": "तक्ता",
+
+	// Shelf-life page
+	"form.storage": "साठवण",
+	"storage.shed": "शेड / झाकलेली जागा",
+	"storage.open": "उघडे आवार",
+	"storage.cold_room": "शीतगृह (12 °C)",
+	"shelf.badge": "निर्णयात शेल्फ लाइफ समाविष्ट",
+	"shelf.backLink": "सामान्य दृश्य",
+	"shelf.title": "शेल्फ लाइफ",
+	"shelf.days":
+		"सुमारे {days} दिवस आणखी (मर्यादा {lo}–{hi}). उरलेली गुणवत्ता: {quality}%.",
+	"shelf.conditions":
+		"काढणीपासून: {pastT} °C, {pastRH}% आर्द्रता. पुढील 7 दिवस: {nextT} °C, {nextRH}% ({storage}).",
+	"shelf.spoilage": "साठवताना नासाडी: दररोज {pct}%.",
+	"district.reason.shelfShort":
+		"शेल्फ लाइफ आणखी सुमारे {days} दिवस आहे, 7 दिवस ठेवण्यासाठी पुरेसे नाही. आज {district} मध्ये सर्वोत्तम भाव: {market}, प्रति क्विंटल {price}.",
 };
 
 export default mr;

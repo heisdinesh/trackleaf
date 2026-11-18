@@ -248,6 +248,22 @@ const ta = {
 	"chart.viewAria": "இவ்வாறு காட்டு",
 	"chart.viewChart": "வரைபடம்",
 	"chart.viewTable": "அட்டவணை",
+
+	// Shelf-life page
+	"form.storage": "சேமிப்பு",
+	"storage.shed": "கொட்டகை / மூடிய இடம்",
+	"storage.open": "திறந்த முற்றம்",
+	"storage.cold_room": "குளிர் அறை (12 °C)",
+	"shelf.badge": "முடிவில் அடுக்கு வாழ்நாள் சேர்க்கப்பட்டுள்ளது",
+	"shelf.backLink": "வழக்கமான பார்வை",
+	"shelf.title": "அடுக்கு வாழ்நாள்",
+	"shelf.days":
+		"சுமார் {days} நாட்கள் மேலும் (வரம்பு {lo}–{hi}). மீதமுள்ள தரம்: {quality}%.",
+	"shelf.conditions":
+		"அறுவடை முதல்: {pastT} °C, {pastRH}% ஈரப்பதம். அடுத்த 7 நாட்கள்: {nextT} °C, {nextRH}% ({storage}).",
+	"shelf.spoilage": "வைத்திருக்கும்போது கெடுதல்: நாளுக்கு {pct}%.",
+	"district.reason.shelfShort":
+		"அடுக்கு வாழ்நாள் இன்னும் சுமார் {days} நாட்கள், 7 நாட்கள் வைத்திருக்கப் போதாது. இன்று {district} இல் சிறந்த விலை: {market}, குவிண்டாலுக்கு {price}.",
 };
 
 export default ta;
