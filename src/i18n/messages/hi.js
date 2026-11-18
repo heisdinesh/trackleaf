@@ -131,7 +131,6 @@ const hi = {
 	"chart.modalPrice": "मॉडल भाव",
 	"chart.forecastTip": "{h} दिन का अनुमान ({lo}–{hi})",
 	"chart.noPrice": "इस दिन कोई भाव नहीं आया",
-	"chart.showTable": "तालिका के रूप में देखें",
 	"chart.date": "तारीख",
 	"chart.modalPriceCol": "मॉडल भाव",
 	"chart.type": "प्रकार",
@@ -238,6 +237,9 @@ const hi = {
 	"form.harvested": "कटाई की तारीख",
 	"district.reason.cannotHold":
 		"{age} दिन पहले कटाई हुई: {crop} लगभग {shelf} दिन टिकता है, इसलिए 7 दिन और रखना ठीक नहीं। आज {district} में सबसे अच्छा भाव: {market}, {price} प्रति क्विंटल।",
+	"chart.viewAria": "इस रूप में दिखाएँ",
+	"chart.viewChart": "ग्राफ़",
+	"chart.viewTable": "तालिका",
 };
 
 export default hi;

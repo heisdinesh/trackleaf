@@ -136,7 +136,6 @@ const ta = {
 	"chart.modalPrice": "மோடல் விலை",
 	"chart.forecastTip": "{h} நாள் முன்னறிவிப்பு ({lo}–{hi})",
 	"chart.noPrice": "இந்த நாளில் விலை தெரிவிக்கப்படவில்லை",
-	"chart.showTable": "அட்டவணையாகக் காட்டு",
 	"chart.date": "தேதி",
 	"chart.modalPriceCol": "மோடல் விலை",
 	"chart.type": "வகை",
@@ -246,6 +245,9 @@ const ta = {
 	"form.harvested": "அறுவடை தேதி",
 	"district.reason.cannotHold":
 		"{age} நாட்களுக்கு முன் அறுவடை: {crop} சுமார் {shelf} நாட்கள் தாங்கும், எனவே மேலும் 7 நாட்கள் வைத்திருப்பது நல்லதல்ல. இன்று {district} இல் சிறந்த விலை: {market}, குவிண்டாலுக்கு {price}.",
+	"chart.viewAria": "இவ்வாறு காட்டு",
+	"chart.viewChart": "வரைபடம்",
+	"chart.viewTable": "அட்டவணை",
 };
 
 export default ta;

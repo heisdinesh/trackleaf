@@ -33,6 +33,7 @@ export default function PriceChart({ history, asOf, priceToday, forecasts }) {
 	const wrapRef = useRef(null);
 	const [width, setWidth] = useState(720);
 	const [hover, setHover] = useState(null);
+	const [view, setView] = useState("chart"); // "chart" | "table" (shown in the same space)
 
 	useEffect(() => {
 		const el = wrapRef.current;
@@ -138,25 +139,73 @@ export default function PriceChart({ history, asOf, priceToday, forecasts }) {
 	const tipLeft = hover && hoverX > width - 220;
 	const hoverIsAfter = hover && hover.t > model.asOfT;
 
+	// Observed prices, what happened after the selling date, and the forecasts, in date order.
+	const tableRows = [
+		...history.map((p) => ({
+			key: p.date,
+			date: p.date,
+			kind: toTime(p.date) > model.asOfT ? "is-actual" : "",
+			price: formatRs(p.modal_price),
+			type:
+				toTime(p.date) > model.asOfT
+					? t("chart.typeActual")
+					: t("chart.typeObserved"),
+		})),
+		...model.knots.slice(1).map((k) => ({
+			key: `f${k.t}`,
+			date: toIso(k.t),
+			kind: "is-forecast",
+			price: `${formatRs(k.p50)} (${formatRs(k.lo)}–${formatRs(k.hi)})`,
+			type: t("chart.typeForecast", { h: k.horizon }),
+		})),
+	].sort(
+		(a, b) =>
+			a.date.localeCompare(b.date) ||
+			(a.kind === "is-forecast") - (b.kind === "is-forecast")
+	);
+
 	return (
 		<div className="chart-block">
-			<ul className="chart-legend" aria-label="Legend">
-				<li>
-					<span className="key key-observed" />
-					{t("chart.legendObserved")}
-				</li>
-				<li>
-					<span className="key key-forecast" />
-					{t("chart.legendForecast")}
-				</li>
-				{model.after.length > 1 && (
+			<div className="chart-head">
+				<ul className="chart-legend" aria-label="Legend">
 					<li>
-						<span className="key key-actual" />
-						{t("chart.legendActual")}
+						<span className="key key-observed" />
+						{t("chart.legendObserved")}
 					</li>
-				)}
-			</ul>
-			<div className="chart-wrap" ref={wrapRef}>
+					<li>
+						<span className="key key-forecast" />
+						{t("chart.legendForecast")}
+					</li>
+					{model.after.length > 1 && (
+						<li>
+							<span className="key key-actual" />
+							{t("chart.legendActual")}
+						</li>
+					)}
+				</ul>
+				<div
+					className="view-toggle"
+					role="group"
+					aria-label={t("chart.viewAria")}
+				>
+					{["chart", "table"].map((v) => (
+						<button
+							key={v}
+							type="button"
+							aria-pressed={view === v}
+							className={view === v ? "is-on" : ""}
+							onClick={() => setView(v)}
+						>
+							{t(
+								v === "chart"
+									? "chart.viewChart"
+									: "chart.viewTable"
+							)}
+						</button>
+					))}
+				</div>
+			</div>
+			<div className="chart-wrap" ref={wrapRef} hidden={view !== "chart"}>
 				<svg
 					width={width}
 					height={HEIGHT}
@@ -338,43 +387,28 @@ export default function PriceChart({ history, asOf, priceToday, forecasts }) {
 					</div>
 				)}
 			</div>
-			<details className="table-view">
-				<summary>{t("chart.showTable")}</summary>
-				<table>
-					<thead>
-						<tr>
-							<th>{t("chart.date")}</th>
-							<th>{t("chart.modalPriceCol")}</th>
-							<th>{t("chart.type")}</th>
-						</tr>
-					</thead>
-					<tbody>
-						{history.map((p) => (
-							<tr key={p.date}>
-								<td>{formatDate(p.date)}</td>
-								<td>{formatRs(p.modal_price)}</td>
-								<td>
-									{toTime(p.date) > model.asOfT
-										? t("chart.typeActual")
-										: t("chart.typeObserved")}
-								</td>
+			{view === "table" && (
+				<div className="chart-table" style={{ height: HEIGHT }}>
+					<table className="data-table">
+						<thead>
+							<tr>
+								<th>{t("chart.date")}</th>
+								<th>{t("chart.modalPriceCol")}</th>
+								<th>{t("chart.type")}</th>
 							</tr>
-						))}
-						{model.knots.slice(1).map((k) => (
-							<tr key={`f${k.t}`}>
-								<td>{formatDate(toIso(k.t))}</td>
-								<td>
-									{formatRs(k.p50)} ({formatRs(k.lo)}–
-									{formatRs(k.hi)})
-								</td>
-								<td>
-									{t("chart.typeForecast", { h: k.horizon })}
-								</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</details>
+						</thead>
+						<tbody>
+							{tableRows.map((row) => (
+								<tr key={row.key} className={row.kind}>
+									<td>{formatDate(row.date)}</td>
+									<td>{row.price}</td>
+									<td>{row.type}</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+			)}
 		</div>
 	);
 }

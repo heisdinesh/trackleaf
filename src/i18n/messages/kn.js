@@ -132,7 +132,6 @@ const kn = {
 	"chart.modalPrice": "ಮೋಡಲ್ ಬೆಲೆ",
 	"chart.forecastTip": "{h} ದಿನದ ಮುನ್ಸೂಚನೆ ({lo}–{hi})",
 	"chart.noPrice": "ಈ ದಿನ ಯಾವುದೇ ಬೆಲೆ ವರದಿಯಾಗಿಲ್ಲ",
-	"chart.showTable": "ಕೋಷ್ಟಕವಾಗಿ ತೋರಿಸಿ",
 	"chart.date": "ದಿನಾಂಕ",
 	"chart.modalPriceCol": "ಮೋಡಲ್ ಬೆಲೆ",
 	"chart.type": "ಪ್ರಕಾರ",
@@ -238,6 +237,9 @@ const kn = {
 	"form.harvested": "ಕೊಯ್ಲು ದಿನಾಂಕ",
 	"district.reason.cannotHold":
 		"{age} ದಿನಗಳ ಹಿಂದೆ ಕೊಯ್ಲು: {crop} ಸುಮಾರು {shelf} ದಿನ ಉಳಿಯುತ್ತದೆ, ಆದ್ದರಿಂದ ಇನ್ನೂ 7 ದಿನ ಇಡುವುದು ಸೂಕ್ತವಲ್ಲ. ಇಂದು {district} ನಲ್ಲಿ ಉತ್ತಮ ಬೆಲೆ: {market}, ಕ್ವಿಂಟಾಲ್‌ಗೆ {price}.",
+	"chart.viewAria": "ಈ ರೂಪದಲ್ಲಿ ತೋರಿಸಿ",
+	"chart.viewChart": "ಗ್ರಾಫ್",
+	"chart.viewTable": "ಕೋಷ್ಟಕ",
 };
 
 export default kn;

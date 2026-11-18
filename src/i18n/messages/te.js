@@ -130,7 +130,6 @@ const te = {
 	"chart.modalPrice": "మోడల్ ధర",
 	"chart.forecastTip": "{h} రోజుల అంచనా ({lo}–{hi})",
 	"chart.noPrice": "ఈ రోజు ధర నివేదించబడలేదు",
-	"chart.showTable": "పట్టికగా చూపించు",
 	"chart.date": "తేదీ",
 	"chart.modalPriceCol": "మోడల్ ధర",
 	"chart.type": "రకం",
@@ -237,6 +236,9 @@ const te = {
 	"form.harvested": "కోత తేదీ",
 	"district.reason.cannotHold":
 		"{age} రోజుల క్రితం కోత: {crop} సుమారు {shelf} రోజులు నిలుస్తుంది, కాబట్టి మరో 7 రోజులు ఉంచడం మంచిది కాదు. ఈరోజు {district}లో ఉత్తమ ధర: {market}, క్వింటాల్‌కు {price}.",
+	"chart.viewAria": "ఈ రూపంలో చూపించు",
+	"chart.viewChart": "గ్రాఫ్",
+	"chart.viewTable": "పట్టిక",
 };
 
 export default te;

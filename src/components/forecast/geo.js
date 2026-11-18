@@ -51,7 +51,6 @@ export function getLocation() {
 	});
 }
 
-
 // ---------------- district from GPS via OpenStreetMap ----------------
 // Sends the position rounded to ~1 km to OpenStreetMap Nominatim (public, no key; results
 // (c) OpenStreetMap contributors). Only called when the farmer asks for their location.

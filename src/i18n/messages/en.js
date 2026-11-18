@@ -149,7 +149,6 @@ const en = {
 	"chart.modalPrice": "modal price",
 	"chart.forecastTip": "{h}-day forecast ({lo}–{hi})",
 	"chart.noPrice": "No price reported this day",
-	"chart.showTable": "Show as table",
 	"chart.date": "Date",
 	"chart.modalPriceCol": "Modal price",
 	"chart.type": "Type",
@@ -260,6 +259,9 @@ const en = {
 	"form.harvested": "Harvested date",
 	"district.reason.cannotHold":
 		"Harvested {age} days ago: {crop} keeps about {shelf} days, so holding 7 more days is not advised. Best price in {district} today: {market}, {price} per quintal.",
+	"chart.viewAria": "Show as",
+	"chart.viewChart": "Chart",
+	"chart.viewTable": "Table",
 };
 
 export default en;

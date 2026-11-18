@@ -131,7 +131,6 @@ const mr = {
 	"chart.modalPrice": "मोडल भाव",
 	"chart.forecastTip": "{h} दिवसांचा अंदाज ({lo}–{hi})",
 	"chart.noPrice": "या दिवशी कोणताही भाव कळवला नाही",
-	"chart.showTable": "तक्त्याच्या स्वरूपात दाखवा",
 	"chart.date": "तारीख",
 	"chart.modalPriceCol": "मोडल भाव",
 	"chart.type": "प्रकार",
@@ -239,6 +238,9 @@ const mr = {
 	"form.harvested": "काढणीची तारीख",
 	"district.reason.cannotHold":
 		"{age} दिवसांपूर्वी काढणी: {crop} सुमारे {shelf} दिवस टिकतो, म्हणून आणखी 7 दिवस ठेवणे योग्य नाही. आज {district} मध्ये सर्वोत्तम भाव: {market}, प्रति क्विंटल {price}.",
+	"chart.viewAria": "या स्वरूपात दाखवा",
+	"chart.viewChart": "आलेख",
+	"chart.viewTable": "तक्ता",
 };
 
 export default mr;
