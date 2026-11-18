@@ -1,0 +1,32 @@
+{
+ "features_gas": [
+  "crop_id",
+  "hours_since_harvest",
+  "temp_mean",
+  "temp_max",
+  "hum_mean",
+  "chill_hours",
+  "quality_used_physics",
+  "fc_temp_7d",
+  "fc_hum_7d",
+  "physics_days",
+  "gas_rise_now",
+  "gas_slope_24h",
+  "physics_gas_days"
+ ],
+ "features_nogas": [
+  "crop_id",
+  "hours_since_harvest",
+  "temp_mean",
+  "temp_max",
+  "hum_mean",
+  "chill_hours",
+  "quality_used_physics",
+  "fc_temp_7d",
+  "fc_hum_7d",
+  "physics_days"
+ ],
+ "train_rows": 4565,
+ "test_rows": 1143,
+ "test_batches": 387
+}
