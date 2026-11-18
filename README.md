@@ -10,6 +10,10 @@ Board: ESP32 DevKit (ESP32-D0WD-V3, CP2102 USB-serial). FQBN `esp32:esp32:esp32`
 | OLED SSD1306 128x64 (I2C 0x3C) | VCC / GND / SCK / SDA | 3V3 / GND / D22 / D21 |
 
 ## Sketches
+- `shelflife-usb/` – sensors-usb + **on-device shelf life** OLED page (no computer/internet needed).
+  Model exported by `shelflife/scripts/export_esp32.py` (re-run after retraining); parity test:
+  `shelflife/tests/test_esp32_export.py`. BOOT button: tap = next page, hold 3 s = next crop / new batch.
+  Serial: `NEW|tomato|12` (new batch, harvested 12 h ago), `SHELF`, `SPEED|10` (demo: 1 h = 10 s).
 - `sensors-oled/` – **main**: MQ-135 + DHT11 shown on the OLED and Serial
 - `sensors-read/` – MQ-135 + DHT11 to Serial only
 - `mq135-read/` – MQ-135 only
