@@ -1,0 +1,170 @@
+census_state_id,state_name,census_district_id,census_district_name
+27,Maharashtra,497,Nandurbar
+27,Maharashtra,498,Dhule
+27,Maharashtra,499,Jalgaon
+27,Maharashtra,500,Buldana
+27,Maharashtra,501,Akola
+27,Maharashtra,502,Washim
+27,Maharashtra,503,Amravati
+27,Maharashtra,504,Wardha
+27,Maharashtra,505,Nagpur
+27,Maharashtra,506,Bhandara
+27,Maharashtra,507,Gondiya
+27,Maharashtra,508,Gadchiroli
+27,Maharashtra,509,Chandrapur
+27,Maharashtra,510,Yavatmal
+27,Maharashtra,511,Nanded
+27,Maharashtra,512,Hingoli
+27,Maharashtra,513,Parbhani
+27,Maharashtra,514,Jalna
+27,Maharashtra,515,Aurangabad
+27,Maharashtra,516,Nashik
+27,Maharashtra,517,Thane
+27,Maharashtra,518,Mumbai Suburban
+27,Maharashtra,519,Mumbai
+27,Maharashtra,520,Raigarh
+27,Maharashtra,521,Pune
+27,Maharashtra,522,Ahmadnagar
+27,Maharashtra,523,Bid
+27,Maharashtra,524,Latur
+27,Maharashtra,525,Osmanabad
+27,Maharashtra,526,Solapur
+27,Maharashtra,527,Satara
+27,Maharashtra,528,Ratnagiri
+27,Maharashtra,529,Sindhudurg
+27,Maharashtra,530,Kolhapur
+27,Maharashtra,531,Sangli
+29,Karnataka,555,Belgaum
+29,Karnataka,556,Bagalkot
+29,Karnataka,557,Bijapur
+29,Karnataka,558,Bidar
+29,Karnataka,559,Raichur
+29,Karnataka,560,Koppal
+29,Karnataka,561,Gadag
+29,Karnataka,562,Dharwad
+29,Karnataka,563,Uttara Kannada
+29,Karnataka,564,Haveri
+29,Karnataka,565,Bellary
+29,Karnataka,566,Chitradurga
+29,Karnataka,567,Davanagere
+29,Karnataka,568,Shimoga
+29,Karnataka,569,Udupi
+29,Karnataka,570,Chikmagalur
+29,Karnataka,571,Tumkur
+29,Karnataka,572,Bangalore
+29,Karnataka,573,Mandya
+29,Karnataka,574,Hassan
+29,Karnataka,575,Dakshina Kannada
+29,Karnataka,576,Kodagu
+29,Karnataka,577,Mysore
+29,Karnataka,578,Chamarajanagar
+29,Karnataka,579,Gulbarga
+29,Karnataka,580,Yadgir
+29,Karnataka,581,Kolar
+29,Karnataka,582,Chikkaballapura
+29,Karnataka,583,Bangalore Rural
+29,Karnataka,584,Ramanagara
+8,Rajasthan,99,Ganganagar
+8,Rajasthan,100,Hanumangarh
+8,Rajasthan,101,Bikaner
+8,Rajasthan,102,Churu
+8,Rajasthan,103,Jhunjhunun
+8,Rajasthan,104,Alwar
+8,Rajasthan,105,Bharatpur
+8,Rajasthan,106,Dhaulpur
+8,Rajasthan,107,Karauli
+8,Rajasthan,108,Sawai Madhopur
+8,Rajasthan,109,Dausa
+8,Rajasthan,110,Jaipur
+8,Rajasthan,111,Sikar
+8,Rajasthan,112,Nagaur
+8,Rajasthan,113,Jodhpur
+8,Rajasthan,114,Jaisalmer
+8,Rajasthan,115,Barmer
+8,Rajasthan,116,Jalor
+8,Rajasthan,117,Sirohi
+8,Rajasthan,118,Pali
+8,Rajasthan,119,Ajmer
+8,Rajasthan,120,Tonk
+8,Rajasthan,121,Bundi
+8,Rajasthan,122,Bhilwara
+8,Rajasthan,123,Rajsamand
+8,Rajasthan,124,Dungarpur
+8,Rajasthan,125,Banswara
+8,Rajasthan,126,Chittaurgarh
+8,Rajasthan,127,Kota
+8,Rajasthan,128,Baran
+8,Rajasthan,129,Jhalawar
+8,Rajasthan,130,Udaipur
+8,Rajasthan,131,Pratapgarh
+9,Uttar Pradesh,132,Saharanpur
+9,Uttar Pradesh,133,Muzaffarnagar
+9,Uttar Pradesh,134,Bijnor
+9,Uttar Pradesh,135,Moradabad
+9,Uttar Pradesh,136,Rampur
+9,Uttar Pradesh,137,Jyotiba Phule Nagar
+9,Uttar Pradesh,138,Meerut
+9,Uttar Pradesh,139,Baghpat
+9,Uttar Pradesh,140,Ghaziabad
+9,Uttar Pradesh,141,Gautam Buddha Nagar
+9,Uttar Pradesh,142,Bulandshahr
+9,Uttar Pradesh,143,Aligarh
+9,Uttar Pradesh,144,Mahamaya Nagar
+9,Uttar Pradesh,145,Mathura
+9,Uttar Pradesh,146,Agra
+9,Uttar Pradesh,147,Firozabad
+9,Uttar Pradesh,148,Mainpuri
+9,Uttar Pradesh,149,Budaun
+9,Uttar Pradesh,150,Bareilly
+9,Uttar Pradesh,151,Pilibhit
+9,Uttar Pradesh,152,Shahjahanpur
+9,Uttar Pradesh,153,Kheri
+9,Uttar Pradesh,154,Sitapur
+9,Uttar Pradesh,155,Hardoi
+9,Uttar Pradesh,156,Unnao
+9,Uttar Pradesh,157,Lucknow
+9,Uttar Pradesh,158,Rae Bareli
+9,Uttar Pradesh,159,Farrukhabad
+9,Uttar Pradesh,160,Kannauj
+9,Uttar Pradesh,161,Etawah
+9,Uttar Pradesh,162,Auraiya
+9,Uttar Pradesh,163,Kanpur Dehat
+9,Uttar Pradesh,164,Kanpur Nagar
+9,Uttar Pradesh,165,Jalaun
+9,Uttar Pradesh,166,Jhansi
+9,Uttar Pradesh,167,Lalitpur
+9,Uttar Pradesh,168,Hamirpur
+9,Uttar Pradesh,169,Mahoba
+9,Uttar Pradesh,170,Banda
+9,Uttar Pradesh,171,Chitrakoot
+9,Uttar Pradesh,172,Fatehpur
+9,Uttar Pradesh,173,Pratapgarh
+9,Uttar Pradesh,174,Kaushambi
+9,Uttar Pradesh,175,Allahabad
+9,Uttar Pradesh,176,Bara Banki
+9,Uttar Pradesh,177,Faizabad
+9,Uttar Pradesh,178,Ambedkar Nagar
+9,Uttar Pradesh,179,Sultanpur
+9,Uttar Pradesh,180,Bahraich
+9,Uttar Pradesh,181,Shrawasti
+9,Uttar Pradesh,182,Balrampur
+9,Uttar Pradesh,183,Gonda
+9,Uttar Pradesh,184,Siddharthnagar
+9,Uttar Pradesh,185,Basti
+9,Uttar Pradesh,186,Sant Kabir Nagar
+9,Uttar Pradesh,187,Mahrajganj
+9,Uttar Pradesh,188,Gorakhpur
+9,Uttar Pradesh,189,Kushinagar
+9,Uttar Pradesh,190,Deoria
+9,Uttar Pradesh,191,Azamgarh
+9,Uttar Pradesh,192,Mau
+9,Uttar Pradesh,193,Ballia
+9,Uttar Pradesh,194,Jaunpur
+9,Uttar Pradesh,195,Ghazipur
+9,Uttar Pradesh,196,Chandauli
+9,Uttar Pradesh,197,Varanasi
+9,Uttar Pradesh,198,Sant Ravidas Nagar (Bhadohi)
+9,Uttar Pradesh,199,Mirzapur
+9,Uttar Pradesh,200,Sonbhadra
+9,Uttar Pradesh,201,Etah
+9,Uttar Pradesh,202,Kanshiram Nagar

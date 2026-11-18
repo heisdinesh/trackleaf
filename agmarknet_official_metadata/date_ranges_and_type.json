@@ -1,0 +1,53 @@
+{
+  "range_data": [
+    {
+      "both": {
+        "id": 100006,
+        "note": "You can only select dates within 1 year.",
+        "to_date": "2026-11-16",
+        "from_date": "2025-11-07",
+        "allowed_year_range": 1
+      },
+      "price": {
+        "id": 100004,
+        "note": "You can only select dates within 1 year.",
+        "to_date": "2026-11-16",
+        "from_date": "2021-01-01",
+        "allowed_year_range": 1
+      },
+      "arrival": {
+        "id": 100005,
+        "note": "You can only select dates within 1 year.",
+        "to_date": "2026-11-16",
+        "from_date": "2021-01-01",
+        "allowed_year_range": 1
+      }
+    }
+  ],
+  "type_data": [
+    {
+      "id": 100004,
+      "type": "Price"
+    },
+    {
+      "id": 100005,
+      "type": "Arrival"
+    },
+    {
+      "id": 100006,
+      "type": "Both"
+    }
+  ],
+  "note_data": [
+    {
+      "id": 100005,
+      "note": "For the selected Price/Arrivals filter, the report will display arrival quantities at the commodity level for all dates.",
+      "type": "Arrival"
+    },
+    {
+      "id": 100006,
+      "note": "For the selected Price/Arrivals filter, the report will be available only for dates on or after 7 November 2025(Agmarknet 2.0 go-live date).",
+      "type": "Both"
+    }
+  ]
+}
