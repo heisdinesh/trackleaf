@@ -28,7 +28,9 @@ export function MandiList({ plan, focus, onFocus, detailed = false }) {
 					{plan.mandis.map((m) => {
 						const fc = m.realistic_forecast;
 						const fc30 = m.forecast_30d;
-						const chosen = m.market === plan.market;
+						const chosen =
+							plan.action !== "NO_RECENT_PRICE" &&
+							m.market === plan.market;
 						return (
 							<tr
 								key={m.market}
@@ -133,8 +135,68 @@ export function MandiList({ plan, focus, onFocus, detailed = false }) {
 	);
 }
 
+// No mandi in the district reported this crop recently (Agmarknet gaps): explain, show the last known
+// price and the nearest districts that do have a price this week.
+function NoRecentPrice({ plan }) {
+	const { t, date: formatDate } = useI18n();
+	const crop = cropName(t, plan.commodity);
+	const last = plan.last_price;
+	const near = plan.nearby_districts || [];
+	return (
+		<section
+			className="result-card simple-card simple-hold"
+			aria-label={t("simple.aria")}
+		>
+			<p className="simple-meta">
+				{crop} · {plan.district} · {formatDate(plan.as_of)}
+			</p>
+			<h2 className="simple-title">
+				<span aria-hidden="true">ℹ️</span>{" "}
+				{t("district.noPrice.title", { crop, district: plan.district })}
+			</h2>
+			{last && (
+				<p className="simple-reason">
+					{t("district.noPrice.last", {
+						price: formatRs(last.price),
+						market: last.market,
+						date: formatDate(last.date),
+					})}
+				</p>
+			)}
+			{near.length ? (
+				<div className="simple-shelf">
+					<strong>{t("district.noPrice.nearby", { crop })}</strong>
+					<ul className="plain-list">
+						{near.map((d) => (
+							<li key={d.district}>
+								{t("district.noPrice.nearbyItem", {
+									district: d.district,
+									price: formatRs(d.price),
+									market: d.market,
+									date: formatDate(d.date, { short: true }),
+									km: d.km ?? "?",
+								})}
+							</li>
+						))}
+					</ul>
+					<p className="small">{t("district.noPrice.choose")}</p>
+				</div>
+			) : (
+				<p className="simple-caution">
+					{t("district.noPrice.none", { crop, state: plan.state })}
+				</p>
+			)}
+			<h3 className="sub-heading">
+				{t("district.allMandis", { district: plan.district })}
+			</h3>
+			<MandiList plan={plan} />
+		</section>
+	);
+}
+
 export default function DistrictAdvice({ plan, focus, onFocus }) {
 	const { t, date: formatDate } = useI18n();
+	if (plan.action === "NO_RECENT_PRICE") return <NoRecentPrice plan={plan} />;
 	const head = HEAD[plan.action];
 	const sell = plan.best_sell_today;
 	const hold = plan.best_hold;

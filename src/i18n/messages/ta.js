@@ -264,6 +264,18 @@ const ta = {
 	"shelf.spoilage": "வைத்திருக்கும்போது கெடுதல்: நாளுக்கு {pct}%.",
 	"district.reason.shelfShort":
 		"அடுக்கு வாழ்நாள் இன்னும் சுமார் {days} நாட்கள், 7 நாட்கள் வைத்திருக்கப் போதாது. இன்று {district} இல் சிறந்த விலை: {market}, குவிண்டாலுக்கு {price}.",
+
+	// No recent price in the district
+	"district.noPrice.title": "{district} இல் {crop} க்கு சமீபத்திய விலை இல்லை",
+	"district.noPrice.last":
+		"இங்கு கடைசி விலை {date} அன்று {market} இல் குவிண்டாலுக்கு {price}. மண்டிகள் தொடர்ந்து விலையைத் தெரிவிப்பதில்லை, எனவே இந்த வாரம் ஆலோசனைக்கு நம்பகமான விலை இல்லை.",
+	"district.noPrice.nearby": "இந்த வாரம் {crop} விலை உள்ள அருகிலுள்ள மாவட்டங்கள்:",
+	"district.noPrice.nearbyItem":
+		"{district}: {market} இல் {price}, {date} (சுமார் {km} கி.மீ)",
+	"district.noPrice.choose":
+		"மேலே உள்ள மாவட்டப் பட்டியலில் இவற்றில் ஒன்றைத் தேர்ந்தெடுக்கவும்.",
+	"district.noPrice.none":
+		"{state} இன் வேறு எந்த மாவட்டத்திலும் இந்த வாரம் {crop} விலை இல்லை. வேறு தேதி அல்லது பயிரை முயற்சிக்கவும்.",
 };
 
 export default ta;

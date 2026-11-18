@@ -255,6 +255,17 @@ const te = {
 	"shelf.spoilage": "నిల్వలో పాడవడం: రోజుకు {pct}%.",
 	"district.reason.shelfShort":
 		"షెల్ఫ్ లైఫ్ ఇంకా సుమారు {days} రోజులు, 7 రోజులు ఉంచడానికి సరిపోదు. ఈరోజు {district}లో ఉత్తమ ధర: {market}, క్వింటాల్‌కు {price}.",
+
+	// No recent price in the district
+	"district.noPrice.title": "{district}లో {crop}కు ఇటీవలి ధర లేదు",
+	"district.noPrice.last":
+		"ఇక్కడ చివరి ధర {date}న {market}లో క్వింటాల్‌కు {price}. మండీలు క్రమం తప్పకుండా నివేదించవు, కాబట్టి ఈ వారం సలహాకు నమ్మదగిన ధర లేదు.",
+	"district.noPrice.nearby": "ఈ వారం {crop} ధర ఉన్న దగ్గరి జిల్లాలు:",
+	"district.noPrice.nearbyItem":
+		"{district}: {market}లో {price}, {date} (సుమారు {km} కి.మీ)",
+	"district.noPrice.choose": "పై జిల్లా జాబితా నుండి వీటిలో ఒకదాన్ని ఎంచుకోండి.",
+	"district.noPrice.none":
+		"{state}లోని ఇతర జిల్లాల్లో కూడా ఈ వారం {crop} ధర లేదు. వేరే తేదీ లేదా పంట ప్రయత్నించండి.",
 };
 
 export default te;

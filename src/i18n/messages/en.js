@@ -278,6 +278,18 @@ const en = {
 	"shelf.spoilage": "Spoilage while holding: {pct}% per day.",
 	"district.reason.shelfShort":
 		"Shelf life is about {days} more days, too short to hold for 7 days. Best price in {district} today: {market}, {price} per quintal.",
+
+	// No recent price in the district
+	"district.noPrice.title": "No recent {crop} price in {district}",
+	"district.noPrice.last":
+		"The last price reported here was {price} per quintal at {market} on {date}. Mandis report irregularly, so there is no reliable price to advise on this week.",
+	"district.noPrice.nearby":
+		"Nearest districts with a {crop} price this week:",
+	"district.noPrice.nearbyItem":
+		"{district}: {price} at {market} on {date} (about {km} km)",
+	"district.noPrice.choose": "Choose one of them in the District list above.",
+	"district.noPrice.none":
+		"No other district in {state} has a {crop} price this week either. Try another date or crop.",
 };
 
 export default en;

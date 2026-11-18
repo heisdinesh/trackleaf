@@ -256,6 +256,17 @@ const hi = {
 	"shelf.spoilage": "रखने पर खराबी: {pct}% प्रति दिन।",
 	"district.reason.shelfShort":
 		"शेल्फ़ लाइफ़ लगभग {days} दिन और है, 7 दिन रखने के लिए कम है। आज {district} में सबसे अच्छा भाव: {market}, {price} प्रति क्विंटल।",
+
+	// No recent price in the district
+	"district.noPrice.title": "{district} में {crop} का हाल का भाव नहीं",
+	"district.noPrice.last":
+		"यहाँ आखिरी भाव {date} को {market} में {price} प्रति क्विंटल था। मंडियाँ नियमित रूप से भाव नहीं भेजतीं, इसलिए इस हफ़्ते सलाह के लिए भरोसेमंद भाव नहीं है।",
+	"district.noPrice.nearby": "इस हफ़्ते {crop} भाव वाले सबसे नज़दीकी ज़िले:",
+	"district.noPrice.nearbyItem":
+		"{district}: {market} में {price}, {date} (लगभग {km} किमी)",
+	"district.noPrice.choose": "ऊपर ज़िला सूची से इनमें से कोई चुनें।",
+	"district.noPrice.none":
+		"{state} के किसी और ज़िले में भी इस हफ़्ते {crop} का भाव नहीं है। कोई और तारीख या फसल आज़माएँ।",
 };
 
 export default hi;

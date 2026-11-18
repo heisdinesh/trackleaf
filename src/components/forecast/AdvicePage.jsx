@@ -248,7 +248,7 @@ export default function AdvicePage({ withShelfLife = false }) {
 	// Details and Gemini's note are only shown in dev mode, so only fetched there.
 	const focusQuery = useMemo(
 		() =>
-			plan && focus
+			plan && focus && plan.action !== "NO_RECENT_PRICE"
 				? {
 						commodity: plan.commodity,
 						state: plan.state,

@@ -257,6 +257,17 @@ const mr = {
 	"shelf.spoilage": "साठवताना नासाडी: दररोज {pct}%.",
 	"district.reason.shelfShort":
 		"शेल्फ लाइफ आणखी सुमारे {days} दिवस आहे, 7 दिवस ठेवण्यासाठी पुरेसे नाही. आज {district} मध्ये सर्वोत्तम भाव: {market}, प्रति क्विंटल {price}.",
+
+	// No recent price in the district
+	"district.noPrice.title": "{district} मध्ये {crop} चा अलीकडचा भाव नाही",
+	"district.noPrice.last":
+		"येथे शेवटचा भाव {date} रोजी {market} येथे प्रति क्विंटल {price} होता. मंडई नियमितपणे भाव कळवत नाहीत, म्हणून या आठवड्यात सल्ल्यासाठी विश्वासार्ह भाव नाही.",
+	"district.noPrice.nearby": "या आठवड्यात {crop} भाव असलेले जवळचे जिल्हे:",
+	"district.noPrice.nearbyItem":
+		"{district}: {market} येथे {price}, {date} (सुमारे {km} किमी)",
+	"district.noPrice.choose": "वरील जिल्हा यादीतून यापैकी एक निवडा.",
+	"district.noPrice.none":
+		"{state} मधील इतर कोणत्याही जिल्ह्यात या आठवड्यात {crop} चा भाव नाही. दुसरी तारीख किंवा पीक वापरून पहा.",
 };
 
 export default mr;

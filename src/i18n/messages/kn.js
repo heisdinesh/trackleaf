@@ -256,6 +256,17 @@ const kn = {
 	"shelf.spoilage": "ಇಟ್ಟರೆ ಹಾಳಾಗುವಿಕೆ: ದಿನಕ್ಕೆ {pct}%.",
 	"district.reason.shelfShort":
 		"ಶೆಲ್ಫ್ ಲೈಫ್ ಇನ್ನೂ ಸುಮಾರು {days} ದಿನ, 7 ದಿನ ಇಡಲು ಸಾಲದು. ಇಂದು {district} ನಲ್ಲಿ ಉತ್ತಮ ಬೆಲೆ: {market}, ಕ್ವಿಂಟಾಲ್‌ಗೆ {price}.",
+
+	// No recent price in the district
+	"district.noPrice.title": "{district} ನಲ್ಲಿ {crop} ಗೆ ಇತ್ತೀಚಿನ ಬೆಲೆ ಇಲ್ಲ",
+	"district.noPrice.last":
+		"ಇಲ್ಲಿ ಕೊನೆಯ ಬೆಲೆ {date} ರಂದು {market} ನಲ್ಲಿ ಕ್ವಿಂಟಾಲ್‌ಗೆ {price}. ಮಂಡಿಗಳು ನಿಯಮಿತವಾಗಿ ವರದಿ ಮಾಡುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಈ ವಾರ ಸಲಹೆಗೆ ವಿಶ್ವಾಸಾರ್ಹ ಬೆಲೆ ಇಲ್ಲ.",
+	"district.noPrice.nearby": "ಈ ವಾರ {crop} ಬೆಲೆ ಇರುವ ಹತ್ತಿರದ ಜಿಲ್ಲೆಗಳು:",
+	"district.noPrice.nearbyItem":
+		"{district}: {market} ನಲ್ಲಿ {price}, {date} (ಸುಮಾರು {km} ಕಿ.ಮೀ)",
+	"district.noPrice.choose": "ಮೇಲಿನ ಜಿಲ್ಲಾ ಪಟ್ಟಿಯಿಂದ ಇವುಗಳಲ್ಲಿ ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+	"district.noPrice.none":
+		"{state} ನ ಬೇರೆ ಯಾವುದೇ ಜಿಲ್ಲೆಯಲ್ಲೂ ಈ ವಾರ {crop} ಬೆಲೆ ಇಲ್ಲ. ಬೇರೆ ದಿನಾಂಕ ಅಥವಾ ಬೆಳೆ ಪ್ರಯತ್ನಿಸಿ.",
 };
 
 export default kn;
