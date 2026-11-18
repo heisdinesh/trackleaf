@@ -236,8 +236,6 @@ const hi = {
 		"आपके ज़िले ({yours}) में {crop} मंडी का डेटा नहीं है। सूची से कोई ज़िला चुनें।",
 	"district.afterSpoilage": "खराबी के बाद ≈ {price}",
 	"form.harvested": "कटाई की तारीख",
-	"form.harvestedHint":
-		"अगर आज कटाई की है तो आज की तारीख रहने दें। पुरानी उपज को रखने का समय कम बचता है।",
 	"district.reason.cannotHold":
 		"{age} दिन पहले कटाई हुई: {crop} लगभग {shelf} दिन टिकता है, इसलिए 7 दिन और रखना ठीक नहीं। आज {district} में सबसे अच्छा भाव: {market}, {price} प्रति क्विंटल।",
 };

@@ -258,8 +258,6 @@ const en = {
 		"Your district ({yours}) has no {crop} mandi data. Choose a district from the list.",
 	"district.afterSpoilage": "≈ {price} after spoilage",
 	"form.harvested": "Harvested date",
-	"form.harvestedHint":
-		"Leave as today if you harvest today. Older produce has less time left to keep.",
 	"district.reason.cannotHold":
 		"Harvested {age} days ago: {crop} keeps about {shelf} days, so holding 7 more days is not advised. Best price in {district} today: {market}, {price} per quintal.",
 };

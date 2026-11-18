@@ -80,6 +80,16 @@ function Icon({ name, size = 20 }) {
 
 const districtKey = (d) => `${d.state}|${d.district}`;
 
+// The inputs an answer was made for; a shown answer must match the form exactly.
+const inputsKey = (crop, district, asOf, qty, harvested) =>
+	[
+		crop,
+		district,
+		asOf,
+		Number(qty),
+		harvested && harvested <= asOf ? harvested : "",
+	].join("|");
+
 // A located district we may switch to: the farmer's own, or a nearby one with data.
 const usable = (n) => (n?.district && (n.own || !n.far) ? n.district : null);
 
@@ -202,7 +212,16 @@ export default function Home() {
 						? harvestedRef.current
 						: undefined,
 			});
-			setPlan(p);
+			setPlan({
+				...p,
+				inputs: inputsKey(
+					commodity,
+					key,
+					asOf,
+					qty,
+					harvestedRef.current
+				),
+			});
 			setFocus(p.market);
 			setStatus({});
 		} catch (err) {
@@ -351,6 +370,9 @@ export default function Home() {
 			});
 		}
 	}
+
+	// Changing any input hides the previous answer until the new one is requested.
+	const formInputs = inputsKey(crop, district, date, quantity, harvested);
 
 	const byState = useMemo(() => {
 		const groups = {};
@@ -605,9 +627,6 @@ export default function Home() {
 										}
 									/>
 								</div>
-								<p className="field-hint">
-									{t("form.harvestedHint")}
-								</p>
 							</div>
 
 							<div className="field-group">
@@ -658,7 +677,7 @@ export default function Home() {
 					</form>
 				</section>
 
-				{plan && (
+				{plan && plan.inputs === formInputs && (
 					<div
 						className={`results ${status.loading ? "is-stale" : ""}`}
 					>
