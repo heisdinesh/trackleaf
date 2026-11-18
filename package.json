@@ -10,7 +10,8 @@
 		"build": "next build",
 		"start": "next start -p 3001",
 		"lint": "eslint",
-		"format": "prettier --write ."
+		"format": "prettier --write .",
+		"test": "node --experimental-detect-module --no-warnings scripts/check-i18n.mjs"
 	},
 	"dependencies": {
 		"axios": "^1.21.1",

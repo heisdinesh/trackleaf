@@ -59,3 +59,22 @@ export const errorMessage = (err, t) =>
 	err?.response?.data?.detail ||
 	(err?.code === "ERR_NETWORK" ? t("error.network") : err?.message) ||
 	t("error.generic");
+
+export const getDistricts = (commodity) => get("/districts", { commodity });
+
+export const getDistrictPlan = ({
+	commodity,
+	state,
+	district,
+	asOf,
+	quantity,
+	harvested,
+}) =>
+	get("/district_plan", {
+		commodity,
+		state,
+		district,
+		as_of: asOf,
+		quantity_quintals: quantity,
+		harvested,
+	});

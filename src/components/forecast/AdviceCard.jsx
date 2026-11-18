@@ -128,6 +128,20 @@ export default function AdviceCard({ rec, ai }) {
 					</span>
 				</div>
 			</div>
+			{rec.if_wrong && rec.if_wrong.loss_total > 0 && (
+				<p className="risk-line small">
+					{t(`advice.ifWrong.${rec.if_wrong.scenario}`, {
+						price: formatRs(rec.if_wrong.bad_case_price),
+						perQ: t("unit.perQ", {
+							value: formatRs(rec.if_wrong.loss_rs_per_q),
+						}),
+						chance:
+							rec.if_wrong.chance === null
+								? "—"
+								: `${Math.round(rec.if_wrong.chance * 100)}%`,
+					})}
+				</p>
+			)}
 			<Outcome rec={rec} />
 			<GeminiNote ai={ai} />
 		</section>

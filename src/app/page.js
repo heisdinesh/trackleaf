@@ -3,18 +3,27 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import AdviceCard from "@/components/forecast/AdviceCard";
 import ForecastTable from "@/components/forecast/ForecastTable";
-import NearbyMandis from "@/components/forecast/NearbyMandis";
 import PriceChart from "@/components/forecast/PriceChart";
-import SimpleAdvice from "@/components/forecast/SimpleAdvice";
+import DistrictAdvice, {
+	MandiList,
+} from "@/components/forecast/DistrictAdvice";
 import TrackRecord from "@/components/forecast/TrackRecord";
 import { addDays, cropName } from "@/components/forecast/format";
+import {
+	getLocation,
+	locationAlreadyAllowed,
+	placeFor,
+	resolveLocation,
+	savedLocation,
+} from "@/components/forecast/geo";
 import { LanguageSelect, useI18n } from "@/i18n/I18nProvider";
 import {
 	errorMessage,
 	getExplanation,
 	getForecast,
 	getHistory,
-	getMarkets,
+	getDistrictPlan,
+	getDistricts,
 	getMeta,
 	getRecommendation,
 } from "@/services/forecastService";
@@ -69,56 +78,65 @@ function Icon({ name, size = 20 }) {
 	);
 }
 
-const marketKey = (m) => `${m.state}|${m.market}`;
+const districtKey = (d) => `${d.state}|${d.district}`;
+
+// A located district we may switch to: the farmer's own, or a nearby one with data.
+const usable = (n) => (n?.district && (n.own || !n.far) ? n.district : null);
+
+const placeOk = (p) =>
+	p.status === "ok" &&
+	(p.near.own || (p.near.district && !p.near.far && !p.near.yours));
+
+function placeMessage(t, p, crop) {
+	if (p.status !== "ok") return t(`loc.${p.status}`);
+	const n = p.near;
+	if (n.own) return t("loc.yourDistrict", { district: n.district.district });
+	if (!n.district) return t("loc.noDataNoNearest", { yours: n.yours, crop });
+	const vars = {
+		crop,
+		district: n.district.district,
+		km: n.km,
+		yours: n.yours,
+	};
+	if (n.yours) return t("loc.noDataInYours", vars);
+	return t(n.far ? "loc.far" : "loc.nearest", vars);
+}
 
 export default function Home() {
 	const { t, aiLanguage, date: formatDate } = useI18n();
 	const [meta, setMeta] = useState(null);
 	const [crop, setCrop] = useState("");
-	const [markets, setMarkets] = useState([]);
-	const [mandi, setMandi] = useState("");
+	const [districts, setDistricts] = useState([]);
+	const [district, setDistrict] = useState("");
 	const [date, setDate] = useState("");
 	const [quantity, setQuantity] = useState(10);
+	// Harvest date ("" = harvested today). run() reads it through a ref so every caller uses it.
+	const [harvested, setHarvested] = useState("");
+	const harvestedRef = useRef("");
+	useEffect(() => {
+		harvestedRef.current = harvested;
+	}, [harvested]);
 	const [status, setStatus] = useState({ loading: true });
-	const [result, setResult] = useState(null);
+	const [plan, setPlan] = useState(null);
+	const [focus, setFocus] = useState(null);
+	const [detail, setDetail] = useState(null);
 	const [devMode, setDevMode] = useState(false);
 	const [ai, setAi] = useState(null);
+	// Result of "use my location": { status: "locating" | "ok" | "denied" | "unavailable", near }
+	const [place, setPlace] = useState(null);
 	// Callbacks below are stable, so they read the current translator through a ref.
 	const tRef = useRef(t);
-	const aiLanguageRef = useRef(aiLanguage);
 	const aiSeq = useRef(0);
+	const detailSeq = useRef(0);
 	const lastExplain = useRef(null);
 
 	useEffect(() => {
 		tRef.current = t;
-		aiLanguageRef.current = aiLanguage;
-	}, [t, aiLanguage]);
+	}, [t]);
 
 	useEffect(() => {
 		setDevMode(localStorage.getItem("devMode") === "1");
 	}, []);
-
-	// Gemini is slower than the forecast, so it loads separately and never blocks the page.
-	// Only the latest request may update the card (language or query can change mid-flight).
-	const loadExplanation = useCallback((q, qty, language) => {
-		const id = ++aiSeq.current;
-		lastExplain.current = { q, qty, language };
-		setAi({ loading: true });
-		getExplanation({ ...q, quantity: qty, language })
-			.then((data) => id === aiSeq.current && setAi({ data }))
-			.catch(
-				(err) =>
-					id === aiSeq.current &&
-					setAi({ error: errorMessage(err, tRef.current) })
-			);
-	}, []);
-
-	// Re-ask Gemini in the new language when the user switches.
-	useEffect(() => {
-		const last = lastExplain.current;
-		if (last && last.language !== aiLanguage)
-			loadExplanation(last.q, last.qty, aiLanguage);
-	}, [aiLanguage, loadExplanation]);
 
 	function toggleDevMode() {
 		setDevMode((on) => {
@@ -127,37 +145,97 @@ export default function Home() {
 		});
 	}
 
-	const run = useCallback(
-		async ({ commodity, key, asOf, qty }) => {
-			const [state, market] = key.split("|");
-			const q = { commodity, market, state, asOf };
-			setStatus({ loading: true });
-			loadExplanation(q, qty, aiLanguageRef.current);
-			try {
-				const [rec, fc30, hist] = await Promise.all([
-					getRecommendation({ ...q, quantity: qty }),
-					getForecast({ ...q, horizon: 30 }),
-					getHistory({
-						...q,
-						start: addDays(asOf, -90),
-						end: addDays(asOf, 35),
-					}),
-				]);
-				setResult({
+	// Gemini is slower than the forecast, so it loads separately and never blocks the page.
+	// Only the latest request may update the card (language or mandi can change mid-flight).
+	const loadExplanation = useCallback((q, language) => {
+		const id = ++aiSeq.current;
+		lastExplain.current = { q, language };
+		setAi({ loading: true });
+		getExplanation({ ...q, quantity: q.qty, language })
+			.then((data) => id === aiSeq.current && setAi({ data }))
+			.catch(
+				(err) =>
+					id === aiSeq.current &&
+					setAi({ error: errorMessage(err, tRef.current) })
+			);
+	}, []);
+
+	// Per-mandi details (chart, tables, track record) for the mandi in focus.
+	const loadDetail = useCallback(async (q) => {
+		const id = ++detailSeq.current;
+		setDetail((d) => ({ ...d, loading: true }));
+		try {
+			const [rec, fc30, hist] = await Promise.all([
+				getRecommendation({ ...q, quantity: q.qty }),
+				getForecast({ ...q, horizon: 30 }),
+				getHistory({
+					...q,
+					start: addDays(q.asOf, -90),
+					end: addDays(q.asOf, 35),
+				}),
+			]);
+			if (id === detailSeq.current)
+				setDetail({
 					rec,
 					forecasts: [rec.forecast, fc30],
 					history: hist.prices,
 					query: q,
 				});
-				setStatus({});
-			} catch (err) {
-				setStatus({ error: errorMessage(err, tRef.current) });
-			}
-		},
-		[loadExplanation]
-	);
+		} catch (err) {
+			if (id === detailSeq.current)
+				setDetail({ error: errorMessage(err, tRef.current) });
+		}
+	}, []);
 
-	// Load form options, then run the crop/mandi/date from the URL (or the defaults).
+	const run = useCallback(async ({ commodity, key, asOf, qty }) => {
+		const [state, name] = key.split("|");
+		setStatus({ loading: true });
+		try {
+			const p = await getDistrictPlan({
+				commodity,
+				state,
+				district: name,
+				asOf,
+				quantity: qty,
+				harvested:
+					harvestedRef.current && harvestedRef.current <= asOf
+						? harvestedRef.current
+						: undefined,
+			});
+			setPlan(p);
+			setFocus(p.market);
+			setStatus({});
+		} catch (err) {
+			setStatus({ error: errorMessage(err, tRef.current) });
+		}
+	}, []);
+
+	// Details and Gemini's note are only shown in dev mode, so only fetched there.
+	const focusQuery = useMemo(
+		() =>
+			plan && focus
+				? {
+						commodity: plan.commodity,
+						state: plan.state,
+						market: focus,
+						asOf: plan.as_of,
+						qty: plan.quantity_quintals,
+					}
+				: null,
+		[plan, focus]
+	);
+	useEffect(() => {
+		if (devMode && focusQuery) loadDetail(focusQuery);
+	}, [devMode, focusQuery, loadDetail]);
+	useEffect(() => {
+		if (!devMode || !focusQuery) return;
+		const last = lastExplain.current;
+		if (last && last.q === focusQuery && last.language === aiLanguage)
+			return;
+		loadExplanation(focusQuery, aiLanguage);
+	}, [devMode, focusQuery, aiLanguage, loadExplanation]);
+
+	// Load form options, then run the crop/district/date from the URL (or the defaults).
 	useEffect(() => {
 		const params = new URLSearchParams(window.location.search);
 		getMeta()
@@ -166,35 +244,65 @@ export default function Home() {
 				const commodity = params.get("crop") || m.default.commodity;
 				const asOf = params.get("date") || m.data_end;
 				const qty = Number(params.get("qty")) || 10;
-				const list = (await getMarkets(commodity)).filter(
-					(x) => x.modelled
-				);
-				const wanted = params.get("market");
+				const harvest = params.get("harvested") || "";
+				harvestedRef.current = harvest;
+				setHarvested(harvest);
+				const list = await getDistricts(commodity);
+				const st = params.get("state");
+				const byMarket = (mk, s) =>
+					list.find(
+						(d) => d.markets.includes(mk) && (!s || d.state === s)
+					);
+				const fromUrl =
+					list.find(
+						(d) =>
+							d.district === params.get("district") &&
+							(!st || d.state === st)
+					) ||
+					// old links used ?market=
+					byMarket(params.get("market"), st);
+				// Otherwise the district nearest to the last known location (kept on this device).
+				const saved = savedLocation();
+				const near = !fromUrl && saved && placeFor(list, saved);
+				if (near) setPlace({ status: "ok", near });
 				const hit =
-					list.find(
-						(x) =>
-							x.market === wanted &&
-							(!params.get("state") ||
-								x.state === params.get("state"))
-					) ||
-					list.find(
-						(x) =>
-							x.market === m.default.market &&
-							x.state === m.default.state
-					) ||
+					fromUrl ||
+					usable(near) ||
+					byMarket(m.default.market, m.default.state) ||
 					list[0];
 				setCrop(commodity);
 				setDate(asOf);
 				setQuantity(qty);
-				setMarkets(list);
+				setDistricts(list);
 				if (!hit)
 					return setStatus({
 						error: tRef.current("error.noMandis", {
 							crop: cropName(tRef.current, commodity),
 						}),
 					});
-				setMandi(marketKey(hit));
-				run({ commodity, key: marketKey(hit), asOf, qty });
+				setDistrict(districtKey(hit));
+				run({ commodity, key: districtKey(hit), asOf, qty });
+				// If location is already allowed, refresh it silently (the farmer may have moved).
+				if (!fromUrl && (await locationAlreadyAllowed())) {
+					const pos = await getLocation().catch(() => null);
+					const fresh =
+						pos && placeFor(list, await resolveLocation(pos));
+					if (fresh) {
+						setPlace({ status: "ok", near: fresh });
+						if (
+							usable(fresh) &&
+							districtKey(usable(fresh)) !== districtKey(hit)
+						) {
+							setDistrict(districtKey(usable(fresh)));
+							run({
+								commodity,
+								key: districtKey(usable(fresh)),
+								asOf,
+								qty,
+							});
+						}
+					}
+				}
 			})
 			.catch((err) =>
 				setStatus({ error: errorMessage(err, tRef.current) })
@@ -203,48 +311,81 @@ export default function Home() {
 
 	async function changeCrop(next) {
 		setCrop(next);
-		setMandi("");
-		setMarkets([]);
+		setDistrict("");
+		setDistricts([]);
 		try {
-			const list = (await getMarkets(next)).filter((x) => x.modelled);
-			setMarkets(list);
-			if (list.length) setMandi(marketKey(list[0]));
+			const list = await getDistricts(next);
+			setDistricts(list);
+			// Keep the farmer's place: nearest district that has mandis for this crop.
+			const saved = place?.status === "ok" && savedLocation();
+			const near = saved && placeFor(list, saved);
+			if (near) setPlace({ status: "ok", near });
+			const same = list.find((d) => districtKey(d) === district);
+			const pick = usable(near) || same || list[0];
+			if (pick) setDistrict(districtKey(pick));
 		} catch (err) {
 			setStatus({ error: errorMessage(err, t) });
 		}
 	}
 
+	async function locateFarmer() {
+		setPlace({ status: "locating" });
+		try {
+			const pos = await getLocation();
+			const near = placeFor(districts, await resolveLocation(pos));
+			if (!near) return setPlace({ status: "unavailable" });
+			setPlace({ status: "ok", near });
+			if (!usable(near)) return; // nothing close enough: keep the current choice
+			const key = districtKey(usable(near));
+			setDistrict(key);
+			if (crop && date && quantity > 0)
+				run({
+					commodity: crop,
+					key,
+					asOf: date,
+					qty: Number(quantity),
+				});
+		} catch (reason) {
+			setPlace({
+				status: reason === "denied" ? "denied" : "unavailable",
+			});
+		}
+	}
+
 	const byState = useMemo(() => {
 		const groups = {};
-		markets.forEach((m) => {
-			(groups[m.state] ||= []).push(m);
+		districts.forEach((d) => {
+			(groups[d.state] ||= []).push(d);
 		});
-		Object.values(groups).forEach((g) =>
-			g.sort((a, b) => a.market.localeCompare(b.market))
-		);
 		return Object.entries(groups).sort(([a], [b]) => a.localeCompare(b));
-	}, [markets]);
+	}, [districts]);
 
 	const canSubmit = Boolean(
-		crop && mandi && date && quantity > 0 && !status.loading
+		crop && district && date && quantity > 0 && !status.loading
 	);
 
 	function handleSubmit(event) {
 		event.preventDefault();
 		if (!canSubmit) return;
-		const [state, market] = mandi.split("|");
+		const [state, name] = district.split("|");
 		const params = new URLSearchParams({
 			crop,
 			state,
-			market,
+			district: name,
 			date,
 			qty: String(quantity),
+			...(harvested ? { harvested } : {}),
 		});
 		window.history.replaceState(null, "", `?${params}`);
-		run({ commodity: crop, key: mandi, asOf: date, qty: Number(quantity) });
+		run({
+			commodity: crop,
+			key: district,
+			asOf: date,
+			qty: Number(quantity),
+		});
 	}
 
-	const q = result?.query;
+	const q = detail?.query;
 
 	return (
 		<main className="app-shell">
@@ -322,37 +463,61 @@ export default function Home() {
 							</div>
 
 							<div className="field-group">
-								<label htmlFor="mandi">
-									{t("form.mandi")}{" "}
-									<span className="required">*</span>
-								</label>
+								<div className="label-row">
+									<label htmlFor="district">
+										{t("form.district")}{" "}
+										<span className="required">*</span>
+									</label>
+									<button
+										type="button"
+										className="locate-button"
+										onClick={locateFarmer}
+										disabled={
+											!districts.length ||
+											place?.status === "locating"
+										}
+									>
+										<span aria-hidden="true">📍</span>{" "}
+										{place?.status === "locating"
+											? t("loc.locating")
+											: t("loc.use")}
+									</button>
+								</div>
 								<div className="input-wrap select-wrap">
 									<span className="input-icon">
 										<Icon name="pin" size={18} />
 									</span>
 									<select
-										id="mandi"
-										value={mandi}
-										onChange={(e) =>
-											setMandi(e.target.value)
-										}
+										id="district"
+										value={district}
+										onChange={(e) => {
+											setDistrict(e.target.value);
+											setPlace(null);
+										}}
 										required
-										disabled={!markets.length}
+										disabled={!districts.length}
 									>
 										<option value="" disabled>
 											{crop
-												? t("form.mandiLoading")
+												? t("form.districtLoading")
 												: t("form.mandiNeedsCrop")}
 										</option>
 										{byState.map(([state, list]) => (
 											<optgroup key={state} label={state}>
-												{list.map((m) => (
+												{list.map((d) => (
 													<option
-														key={marketKey(m)}
-														value={marketKey(m)}
+														key={districtKey(d)}
+														value={districtKey(d)}
 													>
-														{m.market} ({m.district}
-														)
+														{t(
+															"form.districtOption",
+															{
+																district:
+																	d.district,
+																n: d.markets
+																	.length,
+															}
+														)}
 													</option>
 												))}
 											</optgroup>
@@ -365,39 +530,84 @@ export default function Home() {
 										⌄
 									</span>
 								</div>
+								{place && place.status !== "locating" && (
+									<p
+										className={`field-hint ${placeOk(place) ? "loc-ok" : "loc-warn"}`}
+										role="status"
+									>
+										{placeMessage(
+											t,
+											place,
+											cropName(t, crop)
+										)}
+									</p>
+								)}
 							</div>
 
+							{devMode && (
+								<div className="field-group">
+									<label htmlFor="date">
+										{t("form.date")}{" "}
+										<span className="required">*</span>
+									</label>
+									<div className="input-wrap date-wrap">
+										<span className="input-icon">
+											<Icon name="calendar" size={18} />
+										</span>
+										<input
+											id="date"
+											type="date"
+											value={date}
+											min={meta?.first_forecast_date}
+											max={meta?.data_end}
+											onChange={(e) => {
+												setDate(e.target.value);
+												if (harvested > e.target.value)
+													setHarvested(
+														e.target.value
+													);
+											}}
+											required
+										/>
+									</div>
+									{meta && (
+										<p className="field-hint">
+											{t("form.dateHint", {
+												start: formatDate(
+													meta.first_forecast_date
+												),
+												end: formatDate(meta.data_end),
+											})}
+										</p>
+									)}
+								</div>
+							)}
+
 							<div className="field-group">
-								<label htmlFor="date">
-									{t("form.date")}{" "}
-									<span className="required">*</span>
+								<label htmlFor="harvested">
+									{t("form.harvested")}
 								</label>
 								<div className="input-wrap date-wrap">
 									<span className="input-icon">
-										<Icon name="calendar" size={18} />
+										<Icon name="leaf" size={18} />
 									</span>
 									<input
-										id="date"
+										id="harvested"
 										type="date"
-										value={date}
-										min={meta?.first_forecast_date}
-										max={meta?.data_end}
+										value={harvested || date}
+										max={date}
 										onChange={(e) =>
-											setDate(e.target.value)
+											setHarvested(
+												e.target.value === date
+													? ""
+													: e.target.value
+											)
 										}
-										required
 									/>
 								</div>
-								{meta && (
-									<p className="field-hint">
-										{t("form.dateHint", {
-											start: formatDate(
-												meta.first_forecast_date
-											),
-											end: formatDate(meta.data_end),
-										})}
-									</p>
-								)}
+								<p className="field-hint">
+									{t("form.harvestedHint")}
+								</p>
 							</div>
 
 							<div className="field-group">
@@ -448,71 +658,99 @@ export default function Home() {
 					</form>
 				</section>
 
-				{result && (
+				{plan && (
 					<div
 						className={`results ${status.loading ? "is-stale" : ""}`}
 					>
 						{!devMode ? (
-							<SimpleAdvice
-								ai={ai}
-								rec={result.rec}
-								commodity={q.commodity}
-							/>
+							<DistrictAdvice plan={plan} />
 						) : (
 							<>
-								<AdviceCard rec={result.rec} ai={ai} />
-
 								<section
 									className="result-card"
-									aria-label={t("result.forecastAria")}
+									aria-label={t("district.devAria")}
 								>
 									<h2>
-										{t("result.priceAt", {
-											crop: cropName(t, q.commodity),
-											market: result.rec.market,
+										{t(`district.headline.${plan.action}`, {
+											market: plan.market,
 										})}
 									</h2>
 									<p className="card-sub">
-										{t("result.priceSub")}
-									</p>
-									<PriceChart
-										history={result.history}
-										asOf={result.rec.as_of}
-										priceToday={result.rec.price_today}
-										forecasts={result.forecasts}
-									/>
-									<ForecastTable
-										forecasts={result.forecasts}
-									/>
-								</section>
-
-								<section
-									className="result-card"
-									aria-label={t("result.nearbyAria")}
-								>
-									<h2>{t("result.nearbyTitle")}</h2>
-									<p className="card-sub">
-										{t("result.nearbySub", {
-											market: result.rec.market,
+										{t("district.devSub", {
+											district: plan.district,
 										})}
 									</p>
-									<NearbyMandis rec={result.rec} />
-								</section>
-
-								<section
-									className="result-card"
-									aria-label={t("result.trustAria")}
-								>
-									<h2>{t("result.trustTitle")}</h2>
-									<p className="card-sub">
-										{t("result.trustSub")}
-									</p>
-									<TrackRecord
-										commodity={q.commodity}
-										market={result.rec.market}
-										state={result.rec.state}
+									<MandiList
+										plan={plan}
+										focus={focus}
+										onFocus={setFocus}
+										detailed
 									/>
 								</section>
+
+								{detail?.error && (
+									<p className="error-text">{detail.error}</p>
+								)}
+								{detail?.rec && (
+									<div
+										className={
+											detail.loading ? "is-stale" : ""
+										}
+									>
+										<h3 className="detail-heading">
+											{t("district.detailsFor", {
+												market: detail.rec.market,
+											})}
+										</h3>
+										<AdviceCard rec={detail.rec} ai={ai} />
+
+										<section
+											className="result-card"
+											aria-label={t(
+												"result.forecastAria"
+											)}
+										>
+											<h2>
+												{t("result.priceAt", {
+													crop: cropName(
+														t,
+														q.commodity
+													),
+													market: detail.rec.market,
+												})}
+											</h2>
+											<p className="card-sub">
+												{t("result.priceSub")}
+											</p>
+											<PriceChart
+												history={detail.history}
+												asOf={detail.rec.as_of}
+												priceToday={
+													detail.rec.price_today
+												}
+												forecasts={detail.forecasts}
+											/>
+											<ForecastTable
+												forecasts={detail.forecasts}
+											/>
+										</section>
+
+										<section
+											className="result-card"
+											aria-label={t("result.trustAria")}
+										>
+											<h2>{t("result.trustTitle")}</h2>
+											<p className="card-sub">
+												{t("result.trustSub")}
+											</p>
+											<TrackRecord
+												commodity={q.commodity}
+												market={detail.rec.market}
+												state={detail.rec.state}
+											/>
+										</section>
+									</div>
+								)}
 							</>
 						)}
 					</div>

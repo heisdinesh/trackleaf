@@ -9,7 +9,8 @@ const en = {
 	"page.title": "Plan When to Sell Your Harvest",
 	"page.lede":
 		"Mandi price forecast for the next 7 and 30 days, turned into plain advice: hold, sell now, or sell at a nearby mandi.",
-	"footer.copyright": "© 2026 TrackLeaf · Prices: Agmarknet via data.gov.in",
+	"footer.copyright":
+		"© 2026 TrackLeaf · Prices: Agmarknet via data.gov.in · Map data © OpenStreetMap",
 	"footer.tagline": "Made for the people who grow",
 
 	// Form
@@ -19,9 +20,9 @@ const en = {
 	"form.mandi": "Mandi",
 	"form.mandiLoading": "Loading mandis…",
 	"form.mandiNeedsCrop": "Choose a crop first",
-	"form.date": "Selling date",
+	"form.date": "Today's date (demo)",
 	"form.dateHint":
-		"Price data runs {start} – {end}. Pick a past date to see whether the advice would have been right.",
+		"Demo only: our price data ends {end}, so pick the day to treat as “today” ({start} – {end}). Past days also show whether the advice was right.",
 	"form.qty": "Quantity (quintals)",
 	"form.submit": "Get selling advice",
 	"form.submitting": "Forecasting…",
@@ -183,6 +184,84 @@ const en = {
 	"track.avgLoss": "Avg loss",
 	"track.worst": "Worst",
 	"track.upTo": "{arrow} up to {pct}%",
+
+	// Cost of the advice being wrong
+	"risk.title": "If this advice is wrong",
+	"risk.price_falls":
+		"If the price falls to {price} per quintal, you would get about {loss} less than if you sold today.",
+	"risk.price_rises":
+		"If the price rises to {price} per quintal, you would miss about {loss} that waiting would have earned.",
+	"risk.nearby_rate_not_real":
+		"If the rate at {nearby} is not real, you lose the transport cost: about {loss}.",
+	"risk.chance": "Chance of that: about {n} in 10.",
+	"risk.chanceLow": "Chance of that: less than 1 in 10.",
+	"advice.ifWrong.price_falls":
+		"If wrong (price falls to {price}): {perQ} less than selling today · chance {chance}",
+	"advice.ifWrong.price_rises":
+		"If wrong (price rises to {price}): {perQ} missed by not waiting · chance {chance}",
+	"advice.ifWrong.nearby_rate_not_real":
+		"If wrong (nearby rate not real): {perQ} transport lost",
+
+	// Whole-district plan: where and when to sell
+	"form.district": "District",
+	"form.districtLoading": "Loading districts…",
+	"form.districtOption": "{district} ({n} mandis)",
+	"district.today": "Today",
+	"district.in7": "In 7 days (likely)",
+	"district.in30": "In 30 days",
+	"district.usualGap": "Usual gap vs main mandi",
+	"district.pick.SELL_NOW": "Sell here today",
+	"district.pick.HOLD": "Hold, then sell here",
+	"district.hub": "main mandi",
+	"district.noPriceToday": "no price today",
+	"district.quoted": "quoted {price}",
+	"district.lastPrice": "last {price} on {date}",
+	"district.note":
+		"Mandis that usually quote above {hub} (often a different grade or very small volumes) are lowered by that usual gap. Transport to any mandi in the district is assumed to cost the same.",
+	"district.reason.HOLD":
+		"Prices may rise. Holding 7 days and selling at {market} is expected to give about {value} per quintal after spoilage, against {sellPrice} at {sellMarket} today.",
+	"district.reason.SELL_NOW":
+		"{market} has the best realistic price in {district} today: {price} per quintal. Waiting 7 days is not expected to pay more at any mandi after spoilage.",
+	"district.reason.SELL_NOW_noForecast":
+		"{market} has the best realistic price in {district} today: {price} per quintal.",
+	"district.headline.SELL_NOW": "Sell today at {market}",
+	"district.headline.HOLD": "Wait 7 days, then sell at {market}",
+	"district.confirm":
+		"{market} usually quotes higher than {hub}. Phone a trader there to confirm today's rate before you travel.",
+	"district.outcome.right":
+		"👍 Looking back, this was the best choice in the district.",
+	"district.outcome.wrong.SELL_NOW":
+		"👎 Looking back, selling that day at {market} would have been better. This plan got about {total} less in total.",
+	"district.outcome.wrong.HOLD":
+		"👎 Looking back, holding 7 days and selling at {market} would have been better. This plan got about {total} less in total.",
+	"district.allMandis": "All mandis in {district}",
+	"district.devAria": "District plan",
+	"district.devSub":
+		"Every modelled mandi in {district}. Click a mandi to see its details below.",
+	"district.detailsFor": "Details for {market}",
+
+	// Location
+	"loc.use": "Use my location",
+	"loc.locating": "Finding you…",
+	"loc.nearest":
+		"Nearest district with {crop} mandis: {district} (about {km} km away).",
+	"loc.far":
+		"No {crop} mandi data near you. Nearest district with data: {district} (about {km} km away).",
+	"loc.denied":
+		"Location permission was refused. Choose your district from the list.",
+	"loc.unavailable":
+		"Couldn't get your location. Choose your district from the list.",
+	"loc.yourDistrict": "Your district: {district}.",
+	"loc.noDataInYours":
+		"Your district ({yours}) has no {crop} mandi data. Nearest district with data: {district} (about {km} km away).",
+	"loc.noDataNoNearest":
+		"Your district ({yours}) has no {crop} mandi data. Choose a district from the list.",
+	"district.afterSpoilage": "≈ {price} after spoilage",
+	"form.harvested": "Harvested date",
+	"form.harvestedHint":
+		"Leave as today if you harvest today. Older produce has less time left to keep.",
+	"district.reason.cannotHold":
+		"Harvested {age} days ago: {crop} keeps about {shelf} days, so holding 7 more days is not advised. Best price in {district} today: {market}, {price} per quintal.",
 };
 
 export default en;

@@ -989,3 +989,89 @@ h1 {
 .ai-note p + p {
 	margin-top: 4px;
 }
+
+/* Cost of the advice being wrong */
+.simple-risk {
+	margin: 0 0 14px;
+	padding: 10px 14px;
+	border: 1px solid #ecd9c6;
+	border-radius: 10px;
+	background: #fffaf4;
+	color: #5a3d1c;
+	font-size: 15px;
+	line-height: 1.5;
+}
+.simple-risk strong {
+	display: block;
+	margin-bottom: 2px;
+	font-size: 13px;
+	letter-spacing: 0.01em;
+}
+.risk-line {
+	margin-top: 12px;
+	color: #6b4a0c;
+}
+
+/* Whole-district plan */
+.mandi-list tr.is-chosen td {
+	background: #eef6ec;
+}
+.mandi-list tr.is-focus td:first-child {
+	box-shadow: inset 3px 0 0 var(--green);
+}
+.mandi-list.is-clickable tbody tr {
+	cursor: pointer;
+}
+.mandi-list.is-clickable tbody tr:hover td {
+	background: #f4f7f2;
+}
+.pill {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--green);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	vertical-align: 1px;
+}
+.detail-heading {
+	margin: 26px 0 12px;
+	color: #2b3a2f;
+	font-size: 15px;
+}
+.simple-card .sub-heading {
+	margin-top: 22px;
+}
+
+/* Use my location */
+.label-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+.locate-button {
+	padding: 4px 10px;
+	border: 1px solid var(--green);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--green-dark);
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+}
+.locate-button:hover:not(:disabled) {
+	background: #eef6ec;
+}
+.locate-button:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+.field-hint.loc-ok {
+	color: var(--green-dark);
+}
+.field-hint.loc-warn {
+	color: #8a5a0c;
+}

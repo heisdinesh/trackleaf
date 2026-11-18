@@ -6,7 +6,8 @@ const mr = {
 	"page.title": "तुमचे पीक कधी विकायचे ते ठरवा",
 	"page.lede":
 		"पुढील 7 आणि 30 दिवसांचा बाजारभाव अंदाज, सोप्या सल्ल्यात: थांबा, आत्ता विका, किंवा जवळच्या मंडईत विका.",
-	"footer.copyright": "© 2026 TrackLeaf · भाव: Agmarknet (data.gov.in)",
+	"footer.copyright":
+		"© 2026 TrackLeaf · भाव: Agmarknet (data.gov.in) · Map data © OpenStreetMap",
 	"footer.tagline": "पिकवणाऱ्यांसाठी बनवलेले",
 
 	"form.aria": "पीक आणि मंडई",
@@ -15,9 +16,9 @@ const mr = {
 	"form.mandi": "मंडई",
 	"form.mandiLoading": "मंडई लोड होत आहेत…",
 	"form.mandiNeedsCrop": "आधी पीक निवडा",
-	"form.date": "विक्रीची तारीख",
+	"form.date": "आजची तारीख (डेमो)",
 	"form.dateHint":
-		"भावाची माहिती {start} – {end} पर्यंत आहे. सल्ला बरोबर ठरला असता का हे पाहण्यासाठी मागील तारीख निवडा.",
+		"फक्त डेमोसाठी: आमची भावाची माहिती {end} पर्यंत आहे, म्हणून “आज” मानायचा दिवस निवडा ({start} – {end}). मागील दिवस सल्ला बरोबर होता का हेही दाखवतात.",
 	"form.qty": "प्रमाण (क्विंटल)",
 	"form.submit": "विक्रीचा सल्ला मिळवा",
 	"form.submitting": "अंदाज काढत आहे…",
@@ -164,6 +165,82 @@ const mr = {
 	"track.avgLoss": "सरासरी नुकसान",
 	"track.worst": "सर्वात वाईट",
 	"track.upTo": "{arrow} {pct}% पर्यंत",
+
+	// Cost of the advice being wrong
+	"risk.title": "हा सल्ला चुकला तर",
+	"risk.price_falls":
+		"भाव घसरून प्रति क्विंटल {price} झाला, तर आज विकण्यापेक्षा तुम्हाला सुमारे {loss} कमी मिळतील.",
+	"risk.price_rises":
+		"भाव वाढून प्रति क्विंटल {price} झाला, तर थांबल्यास मिळणारे सुमारे {loss} तुम्ही गमावाल.",
+	"risk.nearby_rate_not_real":
+		"{nearby} चा भाव खरा नसेल, तर वाहतूक खर्च वाया जाईल: सुमारे {loss}.",
+	"risk.chance": "याची शक्यता: 10 पैकी सुमारे {n}.",
+	"risk.chanceLow": "याची शक्यता: 10 पैकी 1 पेक्षा कमी.",
+	"advice.ifWrong.price_falls":
+		"चुकल्यास (भाव {price} पर्यंत घसरला): आज विकण्यापेक्षा {perQ} कमी · शक्यता {chance}",
+	"advice.ifWrong.price_rises":
+		"चुकल्यास (भाव {price} पर्यंत वाढला): न थांबल्याने {perQ} गमावले · शक्यता {chance}",
+	"advice.ifWrong.nearby_rate_not_real":
+		"चुकल्यास (जवळचा भाव खरा नाही): {perQ} वाहतूक नुकसान",
+
+	// Whole-district plan: where and when to sell
+	"form.district": "जिल्हा",
+	"form.districtLoading": "जिल्हे लोड होत आहेत…",
+	"form.districtOption": "{district} ({n} मंडई)",
+	"district.today": "आज",
+	"district.in7": "7 दिवसांत (शक्यता)",
+	"district.in30": "30 दिवसांत",
+	"district.usualGap": "मुख्य मंडईशी नेहमीचा फरक",
+	"district.pick.SELL_NOW": "आज इथे विका",
+	"district.pick.HOLD": "थांबा, मग इथे विका",
+	"district.hub": "मुख्य मंडई",
+	"district.noPriceToday": "आज भाव नाही",
+	"district.quoted": "सांगितलेला {price}",
+	"district.lastPrice": "शेवटचा {price}, {date}",
+	"district.note":
+		"ज्या मंडई नेहमी {hub} पेक्षा जास्त भाव सांगतात (अनेकदा वेगळी प्रतवारी किंवा खूप कमी आवक), त्यांचा भाव त्या नेहमीच्या फरकाइतका कमी करून दाखवला आहे. जिल्ह्यातील कोणत्याही मंडईपर्यंत वाहतूक खर्च सारखाच गृहीत धरला आहे.",
+	"district.reason.HOLD":
+		"भाव वाढू शकतात. 7 दिवस थांबून {market} येथे विकल्यास नासाडीनंतर प्रति क्विंटल सुमारे {value} मिळण्याचा अंदाज आहे; आज {sellMarket} येथे {sellPrice}.",
+	"district.reason.SELL_NOW":
+		"आज {district} मध्ये सर्वोत्तम वास्तविक भाव {market} येथे आहे: प्रति क्विंटल {price}. नासाडीनंतर 7 दिवस थांबल्यास कोणत्याही मंडईत जास्त मिळण्याचा अंदाज नाही.",
+	"district.reason.SELL_NOW_noForecast":
+		"आज {district} मध्ये सर्वोत्तम वास्तविक भाव {market} येथे आहे: प्रति क्विंटल {price}.",
+	"district.headline.SELL_NOW": "आज {market} येथे विका",
+	"district.headline.HOLD": "7 दिवस थांबा, मग {market} येथे विका",
+	"district.confirm":
+		"{market} येथे नेहमी {hub} पेक्षा जास्त भाव सांगितला जातो. जाण्यापूर्वी तिथल्या व्यापाऱ्याला फोन करून आजचा भाव निश्चित करा.",
+	"district.outcome.right":
+		"👍 मागे वळून पाहता, जिल्ह्यात हाच सर्वोत्तम निर्णय होता.",
+	"district.outcome.wrong.SELL_NOW":
+		"👎 मागे वळून पाहता, त्या दिवशी {market} येथे विकणे चांगले ठरले असते. या योजनेमुळे एकूण सुमारे {total} कमी मिळाले.",
+	"district.outcome.wrong.HOLD":
+		"👎 मागे वळून पाहता, 7 दिवस थांबून {market} येथे विकणे चांगले ठरले असते. या योजनेमुळे एकूण सुमारे {total} कमी मिळाले.",
+	"district.allMandis": "{district} मधील सर्व मंडई",
+	"district.devAria": "जिल्हा योजना",
+	"district.devSub":
+		"{district} मधील प्रत्येक मॉडेल केलेली मंडई. खाली तपशील पाहण्यासाठी मंडईवर क्लिक करा.",
+	"district.detailsFor": "{market} चा तपशील",
+
+	// Location
+	"loc.use": "माझे लोकेशन वापरा",
+	"loc.locating": "तुमचे लोकेशन शोधत आहोत…",
+	"loc.nearest":
+		"{crop} मंडई असलेला सर्वात जवळचा जिल्हा: {district} (सुमारे {km} किमी दूर).",
+	"loc.far":
+		"तुमच्या जवळ {crop} मंडईची माहिती नाही. माहिती असलेला सर्वात जवळचा जिल्हा: {district} (सुमारे {km} किमी दूर).",
+	"loc.denied": "लोकेशनची परवानगी नाकारली. यादीतून तुमचा जिल्हा निवडा.",
+	"loc.unavailable": "तुमचे लोकेशन मिळाले नाही. यादीतून तुमचा जिल्हा निवडा.",
+	"loc.yourDistrict": "तुमचा जिल्हा: {district}.",
+	"loc.noDataInYours":
+		"तुमच्या जिल्ह्यात ({yours}) {crop} मंडईची माहिती नाही. माहिती असलेला सर्वात जवळचा जिल्हा: {district} (सुमारे {km} किमी दूर).",
+	"loc.noDataNoNearest":
+		"तुमच्या जिल्ह्यात ({yours}) {crop} मंडईची माहिती नाही. यादीतून जिल्हा निवडा.",
+	"district.afterSpoilage": "नासाडीनंतर ≈ {price}",
+	"form.harvested": "काढणीची तारीख",
+	"form.harvestedHint":
+		"आज काढणी केली असल्यास आजचीच तारीख ठेवा. जुना माल ठेवण्यासाठी कमी वेळ उरतो.",
+	"district.reason.cannotHold":
+		"{age} दिवसांपूर्वी काढणी: {crop} सुमारे {shelf} दिवस टिकतो, म्हणून आणखी 7 दिवस ठेवणे योग्य नाही. आज {district} मध्ये सर्वोत्तम भाव: {market}, प्रति क्विंटल {price}.",
 };
 
 export default mr;

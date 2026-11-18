@@ -6,7 +6,8 @@ const kn = {
 	"page.title": "ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ಯಾವಾಗ ಮಾರಬೇಕು ಎಂದು ಯೋಜಿಸಿ",
 	"page.lede":
 		"ಮುಂದಿನ 7 ಮತ್ತು 30 ದಿನಗಳ ಮಂಡಿ ಬೆಲೆ ಮುನ್ಸೂಚನೆ, ಸರಳ ಸಲಹೆಯಾಗಿ: ಕಾಯಿರಿ, ಈಗ ಮಾರಿ, ಅಥವಾ ಹತ್ತಿರದ ಮಂಡಿಯಲ್ಲಿ ಮಾರಿ.",
-	"footer.copyright": "© 2026 TrackLeaf · ಬೆಲೆಗಳು: Agmarknet (data.gov.in)",
+	"footer.copyright":
+		"© 2026 TrackLeaf · ಬೆಲೆಗಳು: Agmarknet (data.gov.in) · Map data © OpenStreetMap",
 	"footer.tagline": "ಬೆಳೆಯುವವರಿಗಾಗಿ ತಯಾರಿಸಲಾಗಿದೆ",
 
 	"form.aria": "ಬೆಳೆ ಮತ್ತು ಮಂಡಿ",
@@ -15,9 +16,9 @@ const kn = {
 	"form.mandi": "ಮಂಡಿ",
 	"form.mandiLoading": "ಮಂಡಿಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…",
 	"form.mandiNeedsCrop": "ಮೊದಲು ಬೆಳೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
-	"form.date": "ಮಾರಾಟದ ದಿನಾಂಕ",
+	"form.date": "ಇಂದಿನ ದಿನಾಂಕ (ಡೆಮೊ)",
 	"form.dateHint":
-		"ಬೆಲೆ ಮಾಹಿತಿ {start} – {end} ವರೆಗೆ ಇದೆ. ಸಲಹೆ ಸರಿಯಾಗಿತ್ತೇ ಎಂದು ನೋಡಲು ಹಿಂದಿನ ದಿನಾಂಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+		"ಡೆಮೊಗೆ ಮಾತ್ರ: ನಮ್ಮ ಬೆಲೆ ಮಾಹಿತಿ {end} ವರೆಗೆ ಇದೆ, ಆದ್ದರಿಂದ “ಇಂದು” ಎಂದು ಪರಿಗಣಿಸಲು ದಿನ ಆಯ್ಕೆಮಾಡಿ ({start} – {end}). ಹಿಂದಿನ ದಿನಗಳು ಸಲಹೆ ಸರಿಯಾಗಿತ್ತೇ ಎಂದೂ ತೋರಿಸುತ್ತವೆ.",
 	"form.qty": "ಪ್ರಮಾಣ (ಕ್ವಿಂಟಾಲ್)",
 	"form.submit": "ಮಾರಾಟ ಸಲಹೆ ಪಡೆಯಿರಿ",
 	"form.submitting": "ಮುನ್ಸೂಚನೆ ತಯಾರಾಗುತ್ತಿದೆ…",
@@ -164,6 +165,81 @@ const kn = {
 	"track.avgLoss": "ಸರಾಸರಿ ನಷ್ಟ",
 	"track.worst": "ಅತಿ ಕೆಟ್ಟ",
 	"track.upTo": "{arrow} {pct}% ವರೆಗೆ",
+
+	// Cost of the advice being wrong
+	"risk.title": "ಈ ಸಲಹೆ ತಪ್ಪಾದರೆ",
+	"risk.price_falls":
+		"ಬೆಲೆ ಕ್ವಿಂಟಾಲ್\u200cಗೆ {price} ಗೆ ಇಳಿದರೆ, ಇಂದು ಮಾರುವುದಕ್ಕಿಂತ ನಿಮಗೆ ಸುಮಾರು {loss} ಕಡಿಮೆ ಸಿಗುತ್ತದೆ.",
+	"risk.price_rises":
+		"ಬೆಲೆ ಕ್ವಿಂಟಾಲ್\u200cಗೆ {price} ಗೆ ಏರಿದರೆ, ಕಾದಿದ್ದರೆ ಸಿಗುತ್ತಿದ್ದ ಸುಮಾರು {loss} ನಿಮಗೆ ತಪ್ಪುತ್ತದೆ.",
+	"risk.nearby_rate_not_real":
+		"{nearby} ನ ದರ ನಿಜವಲ್ಲದಿದ್ದರೆ, ಸಾಗಣೆ ವೆಚ್ಚ ನಷ್ಟವಾಗುತ್ತದೆ: ಸುಮಾರು {loss}.",
+	"risk.chance": "ಇದರ ಸಾಧ್ಯತೆ: 10 ರಲ್ಲಿ ಸುಮಾರು {n}.",
+	"risk.chanceLow": "ಇದರ ಸಾಧ್ಯತೆ: 10 ರಲ್ಲಿ 1 ಕ್ಕಿಂತ ಕಡಿಮೆ.",
+	"advice.ifWrong.price_falls":
+		"ತಪ್ಪಾದರೆ (ಬೆಲೆ {price} ಗೆ ಇಳಿದರೆ): ಇಂದು ಮಾರುವುದಕ್ಕಿಂತ {perQ} ಕಡಿಮೆ · ಸಾಧ್ಯತೆ {chance}",
+	"advice.ifWrong.price_rises":
+		"ತಪ್ಪಾದರೆ (ಬೆಲೆ {price} ಗೆ ಏರಿದರೆ): ಕಾಯದ ಕಾರಣ {perQ} ತಪ್ಪಿತು · ಸಾಧ್ಯತೆ {chance}",
+	"advice.ifWrong.nearby_rate_not_real":
+		"ತಪ್ಪಾದರೆ (ಹತ್ತಿರದ ದರ ನಿಜವಲ್ಲ): {perQ} ಸಾಗಣೆ ನಷ್ಟ",
+
+	// Whole-district plan: where and when to sell
+	"form.district": "ಜಿಲ್ಲೆ",
+	"form.districtLoading": "ಜಿಲ್ಲೆಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…",
+	"form.districtOption": "{district} ({n} ಮಂಡಿಗಳು)",
+	"district.today": "ಇಂದು",
+	"district.in7": "7 ದಿನಗಳಲ್ಲಿ (ಸಾಧ್ಯತೆ)",
+	"district.in30": "30 ದಿನಗಳಲ್ಲಿ",
+	"district.usualGap": "ಮುಖ್ಯ ಮಂಡಿಗಿಂತ ಸಾಮಾನ್ಯ ಅಂತರ",
+	"district.pick.SELL_NOW": "ಇಂದು ಇಲ್ಲಿ ಮಾರಿ",
+	"district.pick.HOLD": "ಕಾದು, ನಂತರ ಇಲ್ಲಿ ಮಾರಿ",
+	"district.hub": "ಮುಖ್ಯ ಮಂಡಿ",
+	"district.noPriceToday": "ಇಂದು ಬೆಲೆ ಇಲ್ಲ",
+	"district.quoted": "ಹೇಳಿದ ಬೆಲೆ {price}",
+	"district.lastPrice": "ಕೊನೆಯ ಬೆಲೆ {price}, {date}",
+	"district.note":
+		"ಸಾಮಾನ್ಯವಾಗಿ {hub} ಗಿಂತ ಹೆಚ್ಚು ಬೆಲೆ ಹೇಳುವ ಮಂಡಿಗಳ (ಹೆಚ್ಚಾಗಿ ಬೇರೆ ದರ್ಜೆ ಅಥವಾ ತುಂಬಾ ಕಡಿಮೆ ಆವಕ) ಬೆಲೆಯನ್ನು ಆ ಸಾಮಾನ್ಯ ಅಂತರದಷ್ಟು ಕಡಿಮೆ ಮಾಡಿ ತೋರಿಸಲಾಗಿದೆ. ಜಿಲ್ಲೆಯ ಯಾವುದೇ ಮಂಡಿಗೆ ಸಾಗಣೆ ವೆಚ್ಚ ಒಂದೇ ಎಂದು ಊಹಿಸಲಾಗಿದೆ.",
+	"district.reason.HOLD":
+		"ಬೆಲೆ ಏರಬಹುದು. 7 ದಿನ ಕಾದು {market} ನಲ್ಲಿ ಮಾರಿದರೆ ಹಾಳಾಗುವಿಕೆಯ ನಂತರ ಕ್ವಿಂಟಾಲ್‌ಗೆ ಸುಮಾರು {value} ಸಿಗುವ ನಿರೀಕ್ಷೆ ಇದೆ; ಇಂದು {sellMarket} ನಲ್ಲಿ {sellPrice}.",
+	"district.reason.SELL_NOW":
+		"ಇಂದು {district} ನಲ್ಲಿ ಅತ್ಯುತ್ತಮ ವಾಸ್ತವಿಕ ಬೆಲೆ {market} ನಲ್ಲಿದೆ: ಕ್ವಿಂಟಾಲ್‌ಗೆ {price}. ಹಾಳಾಗುವಿಕೆಯ ನಂತರ 7 ದಿನ ಕಾದರೆ ಯಾವುದೇ ಮಂಡಿಯಲ್ಲಿ ಹೆಚ್ಚು ಸಿಗುವ ನಿರೀಕ್ಷೆ ಇಲ್ಲ.",
+	"district.reason.SELL_NOW_noForecast":
+		"ಇಂದು {district} ನಲ್ಲಿ ಅತ್ಯುತ್ತಮ ವಾಸ್ತವಿಕ ಬೆಲೆ {market} ನಲ್ಲಿದೆ: ಕ್ವಿಂಟಾಲ್‌ಗೆ {price}.",
+	"district.headline.SELL_NOW": "ಇಂದು {market} ನಲ್ಲಿ ಮಾರಿ",
+	"district.headline.HOLD": "7 ದಿನ ಕಾದು, ನಂತರ {market} ನಲ್ಲಿ ಮಾರಿ",
+	"district.confirm":
+		"{market} ನಲ್ಲಿ ಸಾಮಾನ್ಯವಾಗಿ {hub} ಗಿಂತ ಹೆಚ್ಚು ಬೆಲೆ ಹೇಳಲಾಗುತ್ತದೆ. ಹೋಗುವ ಮೊದಲು ಅಲ್ಲಿನ ವ್ಯಾಪಾರಿಗೆ ಫೋನ್ ಮಾಡಿ ಇಂದಿನ ದರ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+	"district.outcome.right": "👍 ಹಿಂತಿರುಗಿ ನೋಡಿದರೆ, ಜಿಲ್ಲೆಯಲ್ಲಿ ಇದೇ ಉತ್ತಮ ಆಯ್ಕೆಯಾಗಿತ್ತು.",
+	"district.outcome.wrong.SELL_NOW":
+		"👎 ಹಿಂತಿರುಗಿ ನೋಡಿದರೆ, ಆ ದಿನ {market} ನಲ್ಲಿ ಮಾರುವುದು ಉತ್ತಮವಾಗಿತ್ತು. ಈ ಯೋಜನೆಯಿಂದ ಒಟ್ಟು ಸುಮಾರು {total} ಕಡಿಮೆ ಸಿಕ್ಕಿತು.",
+	"district.outcome.wrong.HOLD":
+		"👎 ಹಿಂತಿರುಗಿ ನೋಡಿದರೆ, 7 ದಿನ ಕಾದು {market} ನಲ್ಲಿ ಮಾರುವುದು ಉತ್ತಮವಾಗಿತ್ತು. ಈ ಯೋಜನೆಯಿಂದ ಒಟ್ಟು ಸುಮಾರು {total} ಕಡಿಮೆ ಸಿಕ್ಕಿತು.",
+	"district.allMandis": "{district} ನ ಎಲ್ಲಾ ಮಂಡಿಗಳು",
+	"district.devAria": "ಜಿಲ್ಲಾ ಯೋಜನೆ",
+	"district.devSub":
+		"{district} ನ ಪ್ರತಿ ಮಾದರಿ ಮಂಡಿ. ಕೆಳಗೆ ವಿವರ ನೋಡಲು ಮಂಡಿಯ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ.",
+	"district.detailsFor": "{market} ವಿವರಗಳು",
+
+	// Location
+	"loc.use": "ನನ್ನ ಸ್ಥಳ ಬಳಸಿ",
+	"loc.locating": "ನಿಮ್ಮ ಸ್ಥಳ ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
+	"loc.nearest":
+		"{crop} ಮಂಡಿಗಳಿರುವ ಹತ್ತಿರದ ಜಿಲ್ಲೆ: {district} (ಸುಮಾರು {km} ಕಿ.ಮೀ ದೂರ).",
+	"loc.far":
+		"ನಿಮ್ಮ ಹತ್ತಿರ {crop} ಮಂಡಿ ಮಾಹಿತಿ ಇಲ್ಲ. ಮಾಹಿತಿ ಇರುವ ಹತ್ತಿರದ ಜಿಲ್ಲೆ: {district} (ಸುಮಾರು {km} ಕಿ.ಮೀ ದೂರ).",
+	"loc.denied": "ಸ್ಥಳದ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಪಟ್ಟಿಯಿಂದ ನಿಮ್ಮ ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+	"loc.unavailable": "ನಿಮ್ಮ ಸ್ಥಳ ಸಿಗಲಿಲ್ಲ. ಪಟ್ಟಿಯಿಂದ ನಿಮ್ಮ ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+	"loc.yourDistrict": "ನಿಮ್ಮ ಜಿಲ್ಲೆ: {district}.",
+	"loc.noDataInYours":
+		"ನಿಮ್ಮ ಜಿಲ್ಲೆಯಲ್ಲಿ ({yours}) {crop} ಮಂಡಿ ಮಾಹಿತಿ ಇಲ್ಲ. ಮಾಹಿತಿ ಇರುವ ಹತ್ತಿರದ ಜಿಲ್ಲೆ: {district} (ಸುಮಾರು {km} ಕಿ.ಮೀ ದೂರ).",
+	"loc.noDataNoNearest":
+		"ನಿಮ್ಮ ಜಿಲ್ಲೆಯಲ್ಲಿ ({yours}) {crop} ಮಂಡಿ ಮಾಹಿತಿ ಇಲ್ಲ. ಪಟ್ಟಿಯಿಂದ ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+	"district.afterSpoilage": "ಹಾಳಾಗುವಿಕೆಯ ನಂತರ ≈ {price}",
+	"form.harvested": "ಕೊಯ್ಲು ದಿನಾಂಕ",
+	"form.harvestedHint":
+		"ಇಂದು ಕೊಯ್ಲು ಮಾಡಿದ್ದರೆ ಇಂದಿನ ದಿನಾಂಕವೇ ಇರಲಿ. ಹಳೆಯ ಉತ್ಪನ್ನವನ್ನು ಇಡಲು ಕಡಿಮೆ ಸಮಯ ಉಳಿದಿರುತ್ತದೆ.",
+	"district.reason.cannotHold":
+		"{age} ದಿನಗಳ ಹಿಂದೆ ಕೊಯ್ಲು: {crop} ಸುಮಾರು {shelf} ದಿನ ಉಳಿಯುತ್ತದೆ, ಆದ್ದರಿಂದ ಇನ್ನೂ 7 ದಿನ ಇಡುವುದು ಸೂಕ್ತವಲ್ಲ. ಇಂದು {district} ನಲ್ಲಿ ಉತ್ತಮ ಬೆಲೆ: {market}, ಕ್ವಿಂಟಾಲ್‌ಗೆ {price}.",
 };
 
 export default kn;
