@@ -333,7 +333,22 @@ def district_plan(m: CropStateModel, district: str, as_of: pd.Timestamp, c: Cost
     hold = [r for r in rows if can_hold and r["hold_value_expected"] is not None
             and (hold_at == "all" or (hold_at == "fresh" and r["reported_today"]) or r["is_hub"])]
     if not sell and not hold:
-        raise KeyError(f"No mandi in {district} has reported a {m.commodity} price in the {7} days before {as_of.date()}")
+        # No usable price this week (Agmarknet reporting gaps): say so, with the last known price and the
+        # nearest districts that do have a recent price, instead of failing.
+        known = [r for r in rows if r["last_price_date"]]
+        last = max(known, key=lambda r: r["last_price_date"]) if known else None
+        return {
+            "commodity": m.commodity, "state": m.state, "district": district, "as_of": str(as_of.date()),
+            "quantity_quintals": quantity_quintals, "hub": hub,
+            "action": "NO_RECENT_PRICE", "market": last["market"] if last else hub,
+            "last_price": None if not last else {"market": last["market"], "price": last["last_price"],
+                                                 "date": last["last_price_date"]},
+            "nearby_districts": districts_with_recent_price(m.commodity, m.state, district, as_of),
+            "value_per_q": None, "expected_total": None, "best_sell_today": None, "best_hold": None,
+            "confirm_rate_by_phone": False, "days_since_harvest": age, "shelf_life_days": shelf,
+            "hold_possible": can_hold, "if_wrong": None, "outcome": None,
+            "mandis": rows, "assumptions": asdict(c),
+        }
     best_sell = max(sell, key=lambda r: r["realistic_today"]) if sell else None
     best_hold = max(hold, key=lambda r: r["hold_value_expected"]) if hold else None
     sell_value = best_sell["realistic_today"] if best_sell else None
@@ -389,6 +404,34 @@ def district_plan(m: CropStateModel, district: str, as_of: pd.Timestamp, c: Cost
         "if_wrong": risk, "outcome": outcome,
         "mandis": rows, "assumptions": asdict(c),
     }
+
+
+def districts_with_recent_price(commodity: str, state: str, district: str, as_of: pd.Timestamp,
+                                limit: int = 3, max_age_days: int = 7) -> List[dict]:
+    """Nearest other districts of the state where some modelled mandi reported this crop in the last
+    `max_age_days` days (by distance between district centres), with that mandi's latest price."""
+    panel = data.state_panel(commodity, state).loc[:as_of]
+    recent = panel[panel.index > as_of - pd.Timedelta(days=max_age_days)]
+    dist = data.district_of(commodity, state)
+    centres = data.district_centroids()
+    here = centres.get((state, district))
+    out = []
+    for d in sorted({dist[mk] for mk in panel.columns if mk in dist} - {district}):
+        fresh = [(mk, recent[mk].dropna()) for mk in panel.columns if dist.get(mk) == d]
+        fresh = [(mk, s) for mk, s in fresh if len(s)]
+        if not fresh:
+            continue
+        mk, s = max(fresh, key=lambda x: x[1].index[-1])
+        there = centres.get((state, d))
+        km = None
+        if here and there:
+            la1, lo1, la2, lo2 = map(math.radians, (*here, *there))
+            hav = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+            km = round(2 * 6371 * math.asin(math.sqrt(hav)))
+        out.append({"district": d, "km": km, "market": mk, "price": float(s.iloc[-1]),
+                    "date": str(s.index[-1].date())})
+    out.sort(key=lambda r: (r["km"] is None, r["km"] or 0))
+    return out[:limit]
 
 
 def _scaled(fc: dict, f: float) -> dict:

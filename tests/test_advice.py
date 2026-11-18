@@ -109,3 +109,15 @@ def test_old_harvest_blocks_holding(km):
     assert old["action"] == "SELL_NOW" and old["best_hold"] is None and old["if_wrong"] is None
     assert old["outcome"] is not None  # still judged, among today's sale options only
     assert not any(k.startswith("HOLD|") for k in old["outcome"]["options_realized"])
+
+
+def test_district_with_no_recent_price_still_answers():
+    # Nasik (only modelled banana mandi in Nashik) did not report between 24 Apr and 1 Sep 2024.
+    bm = model.get_model("banana", "Maharashtra")
+    p = advice.district_plan(bm, "Nashik", pd.Timestamp("2024-08-20"), advice.costs_for("banana"), 10)
+    assert p["action"] == "NO_RECENT_PRICE"
+    assert p["last_price"]["market"] == "Nasik" and p["last_price"]["date"] == "2024-04-24"
+    # every Maharashtra banana mandi had the same summer gap, so there may be no nearby district either
+    assert isinstance(p["nearby_districts"], list)
+    assert all(d["district"] != "Nashik" for d in p["nearby_districts"])
+    assert all(d["km"] is None or d["km"] > 0 for d in p["nearby_districts"])
