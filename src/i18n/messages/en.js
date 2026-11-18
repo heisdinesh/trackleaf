@@ -185,7 +185,7 @@ const en = {
 	"track.upTo": "{arrow} up to {pct}%",
 
 	// Cost of the advice being wrong
-	"risk.title": "If this advice is wrong",
+	"risk.title": "Note",
 	"risk.price_falls":
 		"If the price falls to {price} per quintal, you would get about {loss} less than if you sold today.",
 	"risk.price_rises":

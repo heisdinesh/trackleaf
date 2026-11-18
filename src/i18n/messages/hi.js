@@ -166,7 +166,7 @@ const hi = {
 	"track.upTo": "{arrow} {pct}% तक",
 
 	// Cost of the advice being wrong
-	"risk.title": "अगर यह सलाह गलत निकली",
+	"risk.title": "ध्यान दें",
 	"risk.price_falls":
 		"अगर भाव गिरकर {price} प्रति क्विंटल हो गया, तो आज बेचने की तुलना में आपको लगभग {loss} कम मिलेंगे।",
 	"risk.price_rises":

@@ -171,7 +171,7 @@ const ta = {
 	"track.upTo": "{arrow} {pct}% வரை",
 
 	// Cost of the advice being wrong
-	"risk.title": "இந்த ஆலோசனை தவறானால்",
+	"risk.title": "கவனிக்க",
 	"risk.price_falls":
 		"விலை குவிண்டாலுக்கு {price} ஆகக் குறைந்தால், இன்று விற்பதை விட உங்களுக்கு சுமார் {loss} குறைவாகக் கிடைக்கும்.",
 	"risk.price_rises":

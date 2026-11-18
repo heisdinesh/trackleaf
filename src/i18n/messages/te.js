@@ -165,7 +165,7 @@ const te = {
 	"track.upTo": "{arrow} {pct}% వరకు",
 
 	// Cost of the advice being wrong
-	"risk.title": "ఈ సలహా తప్పైతే",
+	"risk.title": "గమనిక",
 	"risk.price_falls":
 		"ధర క్వింటాల్\u200cకు {price}కి పడిపోతే, ఈరోజు అమ్మడం కంటే మీకు సుమారు {loss} తక్కువ వస్తుంది.",
 	"risk.price_rises":

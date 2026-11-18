@@ -166,7 +166,7 @@ const kn = {
 	"track.upTo": "{arrow} {pct}% ವರೆಗೆ",
 
 	// Cost of the advice being wrong
-	"risk.title": "ಈ ಸಲಹೆ ತಪ್ಪಾದರೆ",
+	"risk.title": "ಗಮನಿಸಿ",
 	"risk.price_falls":
 		"ಬೆಲೆ ಕ್ವಿಂಟಾಲ್\u200cಗೆ {price} ಗೆ ಇಳಿದರೆ, ಇಂದು ಮಾರುವುದಕ್ಕಿಂತ ನಿಮಗೆ ಸುಮಾರು {loss} ಕಡಿಮೆ ಸಿಗುತ್ತದೆ.",
 	"risk.price_rises":
