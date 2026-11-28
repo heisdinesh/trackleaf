@@ -190,7 +190,6 @@ export default function Landing() {
 						<a href="#features">Product</a>
 						<a href="#how">How it works</a>
 						<a href="#solutions">Solutions</a>
-						<a href="#testimonials">Customers</a>
 						<a href="#faq">FAQ</a>
 					</nav>
 					<Link href="/demo" className="lp-btn lp-btn-sm">
