@@ -468,10 +468,10 @@ export default function AdvicePage({ withShelfLife = false }) {
 								<span aria-hidden="true">🧺</span>{" "}
 								{t("shelf.badge")} ·{" "}
 								<a
-									href="/"
+									href="/advice"
 									onClick={(e) => {
 										e.preventDefault();
-										window.location.href = `/${window.location.search}`;
+										window.location.href = `/advice${window.location.search}`;
 									}}
 								>
 									{t("shelf.backLink")}
